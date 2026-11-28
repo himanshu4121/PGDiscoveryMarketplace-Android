@@ -84,7 +84,7 @@ fun AppStatCard(
                         text = trendLabel,
                         style = MaterialTheme.typography.labelSmall,
                         color = MaterialTheme.appColors.success,
-                        modifier = Modifier.padding(top = spacing.xs),
+                        modifier = Modifier.padding(top = spacing.xs, bottom = spacing.xxs),
                     )
                 }
             }

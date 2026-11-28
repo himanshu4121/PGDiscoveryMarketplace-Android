@@ -14,6 +14,7 @@ object StaticAuthSession {
 
     private const val KEY_OWNER_NAME = "STATIC_OWNER_NAME"
     private const val KEY_OWNER_EMAIL = "STATIC_OWNER_EMAIL"
+    private const val KEY_OWNER_PHONE = "STATIC_OWNER_PHONE"
 
     private val _isLoggedIn = MutableStateFlow(false)
     val isLoggedIn: StateFlow<Boolean> = _isLoggedIn.asStateFlow()
@@ -22,17 +23,24 @@ object StaticAuthSession {
         _isLoggedIn.value = SharedPrefsManager.getBool(Constants.IS_LOGGED_IN)
     }
 
-    fun signIn(name: String, email: String) {
+    fun signIn(name: String, email: String, phone: String = DEMO_OWNER_PHONE) {
         SharedPrefsManager.setStr(KEY_OWNER_NAME, name)
         SharedPrefsManager.setStr(KEY_OWNER_EMAIL, email)
+        SharedPrefsManager.setStr(KEY_OWNER_PHONE, phone)
         SharedPrefsManager.setBool(Constants.IS_LOGGED_IN, true)
         _isLoggedIn.value = true
+    }
+
+    fun updateProfile(name: String, phone: String) {
+        SharedPrefsManager.setStr(KEY_OWNER_NAME, name)
+        SharedPrefsManager.setStr(KEY_OWNER_PHONE, phone)
     }
 
     fun signOut() {
         SharedPrefsManager.setBool(Constants.IS_LOGGED_IN, false)
         SharedPrefsManager.setStr(KEY_OWNER_NAME, null)
         SharedPrefsManager.setStr(KEY_OWNER_EMAIL, null)
+        SharedPrefsManager.setStr(KEY_OWNER_PHONE, null)
         _isLoggedIn.value = false
     }
 
@@ -41,4 +49,10 @@ object StaticAuthSession {
 
     fun ownerEmail(): String =
         SharedPrefsManager.getStr(KEY_OWNER_EMAIL).orEmpty()
+
+    fun ownerPhone(): String =
+        SharedPrefsManager.getStr(KEY_OWNER_PHONE).orEmpty().ifBlank { DEMO_OWNER_PHONE }
+
+    const val DEMO_OWNER_PHONE = "9898765432"
+    const val DEMO_MEMBER_SINCE = "November 2023"
 }

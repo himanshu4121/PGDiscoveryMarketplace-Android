@@ -49,6 +49,7 @@ fun AppPrimaryButton(
     shape: Shape = MaterialTheme.shapes.medium,
     height: Dp = MaterialTheme.spacing.xl + MaterialTheme.spacing.md + MaterialTheme.spacing.xxs,
     contentPadding: PaddingValues? = null,
+    fillMaxWidth: Boolean = true,
     containerColor: Color = MaterialTheme.colorScheme.primary,
     contentColor: Color = MaterialTheme.colorScheme.onPrimary,
 ) {
@@ -56,7 +57,7 @@ fun AppPrimaryButton(
     Button(
         onClick = onClick,
         modifier = modifier
-            .fillMaxWidth()
+            .then(if (fillMaxWidth) Modifier.fillMaxWidth() else Modifier)
             .height(height),
         enabled = enabled && !loading,
         shape = shape,
@@ -112,12 +113,13 @@ fun AppSecondaryButton(
     shape: Shape = MaterialTheme.shapes.medium,
     height: Dp = MaterialTheme.spacing.xl + MaterialTheme.spacing.md + MaterialTheme.spacing.xxs,
     contentPadding: PaddingValues? = null,
+    fillMaxWidth: Boolean = true,
 ) {
     val spacing = MaterialTheme.spacing
     OutlinedButton(
         onClick = onClick,
         modifier = modifier
-            .fillMaxWidth()
+            .then(if (fillMaxWidth) Modifier.fillMaxWidth() else Modifier)
             .height(height),
         enabled = enabled && !loading,
         shape = shape,
@@ -179,12 +181,13 @@ fun AppTonalButton(
     containerColor: Color = MaterialTheme.appColors.surfaceSubtle,
     contentColor: Color = MaterialTheme.colorScheme.primary,
     contentPadding: PaddingValues? = null,
+    fillMaxWidth: Boolean = true,
 ) {
     val spacing = MaterialTheme.spacing
     Button(
         onClick = onClick,
         modifier = modifier
-            .fillMaxWidth()
+            .then(if (fillMaxWidth) Modifier.fillMaxWidth() else Modifier)
             .height(height),
         enabled = enabled && !loading,
         shape = shape,

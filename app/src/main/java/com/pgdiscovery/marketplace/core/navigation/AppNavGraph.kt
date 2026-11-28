@@ -112,6 +112,11 @@ fun AppNavGraph(
                 ProfileScreen(
                     onBack = ::navigateBack,
                     onLogout = onLogout,
+                    onOpenSubscription = {
+                        if (backStack.lastOrNull() !is SubscriptionNavKey) {
+                            backStack.add(SubscriptionNavKey)
+                        }
+                    },
                 )
             }
         },

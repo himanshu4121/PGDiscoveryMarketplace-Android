@@ -33,6 +33,50 @@
     <string name="profile_placeholder_title">Profile</string>
     <string name="profile_placeholder_subtitle">Account and business settings will appear here.</string>
     <string name="profile_logout">Sign out</string>
+    <string name="profile_title">Profile &amp; Settings</string>
+    <string name="profile_subtitle">Manage your business details, notifications, and account</string>
+    <string name="profile_badge_owner">PG Owner</string>
+    <string name="profile_badge_verified">Verified</string>
+    <string name="profile_email_fallback">Registered owner</string>
+    <string name="profile_section_shortcuts">Shortcuts</string>
+    <string name="profile_subscription_subtitle">View plan and upgrade options</string>
+    <string name="profile_language">Language</string>
+    <string name="profile_language_updated">Language updated.</string>
+    <string name="profile_section_personal">Personal information</string>
+    <string name="profile_edit">Edit</string>
+    <string name="profile_cancel">Cancel</string>
+    <string name="profile_save">Save</string>
+    <string name="profile_field_name">Full name</string>
+    <string name="profile_field_phone">Mobile number</string>
+    <string name="profile_field_email">Email</string>
+    <string name="profile_email_locked_hint">Email cannot be changed in this build.</string>
+    <string name="profile_error_name">Enter a valid full name</string>
+    <string name="profile_error_phone">Enter a valid 10-digit mobile number</string>
+    <string name="profile_info_saved">Profile updated.</string>
+    <string name="profile_section_notifications">Notifications</string>
+    <string name="profile_notifications_subtitle">Choose what updates you want to receive.</string>
+    <string name="profile_notify_new_leads">New lead alerts</string>
+    <string name="profile_notify_new_leads_desc">Get notified when a seeker enquires about your PG.</string>
+    <string name="profile_notify_visits">Visit requests</string>
+    <string name="profile_notify_visits_desc">Alerts for new visit requests and schedule changes.</string>
+    <string name="profile_notify_vacancy">Vacancy reminders</string>
+    <string name="profile_notify_vacancy_desc">Reminders to keep your bed availability up to date.</string>
+    <string name="profile_save_notifications">Save notification preferences</string>
+    <string name="profile_notifications_saved">Notification preferences updated.</string>
+    <string name="profile_section_account">Account information</string>
+    <string name="profile_account_type">Account type</string>
+    <string name="profile_account_status">Status</string>
+    <string name="profile_status_active">Active</string>
+    <string name="profile_member_since">Member since</string>
+    <string name="profile_login_email">Login email</string>
+    <string name="profile_danger_title">Danger zone</string>
+    <string name="profile_danger_subtitle">Irreversible actions and session termination</string>
+    <string name="profile_sign_out_title">Sign out of PGPulse</string>
+    <string name="profile_sign_out_subtitle">Safely end your active session on this device</string>
+    <string name="profile_delete_title">Delete account</string>
+    <string name="profile_delete_subtitle">Permanently remove your account and listing data</string>
+    <string name="profile_delete_action">Delete account</string>
+    <string name="profile_delete_coming_soon">Delete account will be available in a later build.</string>
 
     <!-- Brand -->
     <string name="brand_name">PGPulse</string>
@@ -126,6 +170,64 @@
     <string name="lead_status_visited">Visited</string>
     <string name="lead_status_converted">Converted</string>
     <string name="lead_status_closed">Closed</string>
+
+    <!-- Properties (static) -->
+    <string name="properties_title">My Properties</string>
+    <string name="properties_area_gender">%1$s · %2$s</string>
+    <string name="properties_price_mo">%1$s/mo</string>
+    <string name="properties_reviews">%1$d reviews</string>
+    <string name="properties_view_listing">View Listing</string>
+    <string name="properties_edit">Edit</string>
+    <string name="properties_update_vacancy">Update Vacancy</string>
+    <string name="properties_add_pg_coming_soon">Add PG will be available in a later build.</string>
+    <string name="properties_view_coming_soon">View listing will be available in a later build.</string>
+    <string name="properties_edit_coming_soon">Edit PG — feature in development.</string>
+    <string name="properties_empty_title">No properties yet</string>
+    <string name="properties_empty_subtitle">Add your first PG to start receiving leads.</string>
+    <string name="properties_empty_action">Add Your First PG</string>
+    <string name="property_status_published">Published</string>
+    <string name="property_status_draft">Draft</string>
+    <string name="property_status_paused">Paused</string>
+    <string name="property_status_pending">Pending</string>
+    <string name="property_status_rejected">Rejected</string>
+
+    <!-- Leads (static) -->
+    <string name="leads_title">Leads</string>
+    <string name="leads_tab_all">All</string>
+    <string name="leads_empty_title">No leads in this category</string>
+    <string name="leads_empty_subtitle">Leads will appear here as you receive enquiries.</string>
+
+    <!-- Visits (static) -->
+    <string name="visits_title">Visits</string>
+    <string name="visits_datetime">%1$s · %2$s</string>
+    <string name="visits_message_quote">\"%1$s\"</string>
+    <string name="visits_call_cd">Call visitor</string>
+    <string name="visits_empty_title">No visit requests yet</string>
+    <string name="visits_empty_subtitle">Visit requests from users will appear here.</string>
+    <string name="visit_status_requested">Requested</string>
+    <string name="visit_status_confirmed">Confirmed</string>
+    <string name="visit_status_rescheduled">Rescheduled</string>
+    <string name="visit_status_completed">Completed</string>
+    <string name="visit_status_cancelled">Cancelled</string>
+    <string name="visit_status_no_show">No Show</string>
+
+    <!-- Analytics (static) -->
+    <string name="analytics_title">Analytics</string>
+    <string name="analytics_stat_profile_views">Profile Views</string>
+    <string name="analytics_stat_total_leads">Total Leads</string>
+    <string name="analytics_stat_phone_clicks">Phone Clicks</string>
+    <string name="analytics_stat_whatsapp_clicks">WhatsApp Clicks</string>
+    <string name="analytics_trend_vs_last_week">↑ %1$d%% vs last week</string>
+    <string name="analytics_chart_title">Views &amp; Leads — Last 7 Days</string>
+    <string name="analytics_legend_views">Views</string>
+    <string name="analytics_legend_leads">Leads</string>
+    <string name="analytics_day_mon">Mon</string>
+    <string name="analytics_day_tue">Tue</string>
+    <string name="analytics_day_wed">Wed</string>
+    <string name="analytics_day_thu">Thu</string>
+    <string name="analytics_day_fri">Fri</string>
+    <string name="analytics_day_sat">Sat</string>
+    <string name="analytics_day_sun">Sun</string>
 
     <!-- Common errors -->
     <string name="error_access_denied">Access denied</string>

@@ -33,6 +33,50 @@
     <string name="profile_placeholder_title">પ્રોફાઇલ</string>
     <string name="profile_placeholder_subtitle">એકાઉન્ટ અને બિઝનેસ સેટિંગ્સ અહીં દેખાશે.</string>
     <string name="profile_logout">સાઇન આઉટ</string>
+    <string name="profile_title">પ્રોફાઇલ અને સેટિંગ્સ</string>
+    <string name="profile_subtitle">તમારી બિઝનેસ વિગતો, નોટિફિકેશન અને એકાઉન્ટ મેનેજ કરો</string>
+    <string name="profile_badge_owner">પીજી ઓનર</string>
+    <string name="profile_badge_verified">વેરિફાઇડ</string>
+    <string name="profile_email_fallback">નોંધાયેલ ઓનર</string>
+    <string name="profile_section_shortcuts">શોર્ટકટ્સ</string>
+    <string name="profile_subscription_subtitle">પ્લાન જુઓ અને અપગ્રેડ વિકલ્પો</string>
+    <string name="profile_language">ભાષા</string>
+    <string name="profile_language_updated">ભાષા અપડેટ થઈ.</string>
+    <string name="profile_section_personal">વ્યક્તિગત માહિતી</string>
+    <string name="profile_edit">સંપાદિત કરો</string>
+    <string name="profile_cancel">રદ કરો</string>
+    <string name="profile_save">સેવ કરો</string>
+    <string name="profile_field_name">પૂરું નામ</string>
+    <string name="profile_field_phone">મોબાઇલ નંબર</string>
+    <string name="profile_field_email">ઈમેઇલ</string>
+    <string name="profile_email_locked_hint">આ બિલ્ડમાં ઈમેઇલ બદલી શકાતું નથી.</string>
+    <string name="profile_error_name">માન્ય પૂરું નામ દાખલ કરો</string>
+    <string name="profile_error_phone">માન્ય 10 અંકનો મોબાઇલ નંબર દાખલ કરો</string>
+    <string name="profile_info_saved">પ્રોફાઇલ અપડેટ થઈ.</string>
+    <string name="profile_section_notifications">નોટિફિકેશન</string>
+    <string name="profile_notifications_subtitle">તમને કયા અપડેટ જોઈએ તે પસંદ કરો.</string>
+    <string name="profile_notify_new_leads">નવી લીડ અલર્ટ</string>
+    <string name="profile_notify_new_leads_desc">સીકર તમારી પીજી વિશે પૂછે ત્યારે સૂચના મેળવો.</string>
+    <string name="profile_notify_visits">વિઝિટ વિનંતીઓ</string>
+    <string name="profile_notify_visits_desc">નવી વિઝિટ વિનંતી અને શેડ્યૂલ ફેરફારની સૂચનાઓ.</string>
+    <string name="profile_notify_vacancy">ખાલી બેડ રિમાઇન્ડર</string>
+    <string name="profile_notify_vacancy_desc">બેડ ઉપલબ્ધતા અપડેટ રાખવાના રિમાઇન્ડર.</string>
+    <string name="profile_save_notifications">નોટિફિકેશન પસંદગીઓ સેવ કરો</string>
+    <string name="profile_notifications_saved">નોટિફિકેશન પસંદગીઓ અપડેટ થઈ.</string>
+    <string name="profile_section_account">એકાઉન્ટ માહિતી</string>
+    <string name="profile_account_type">એકાઉન્ટ પ્રકાર</string>
+    <string name="profile_account_status">સ્થિતિ</string>
+    <string name="profile_status_active">સક્રિય</string>
+    <string name="profile_member_since">સભ્યપદથી</string>
+    <string name="profile_login_email">લૉગિન ઈમેઇલ</string>
+    <string name="profile_danger_title">જોખમી વિસ્તાર</string>
+    <string name="profile_danger_subtitle">અપરિવર્તનીય ક્રિયાઓ અને સેશન સમાપ્તિ</string>
+    <string name="profile_sign_out_title">PGPulseમાંથી સાઇન આઉટ</string>
+    <string name="profile_sign_out_subtitle">આ ડિવાઇસ પર તમારું સક્રિય સેશન સુરક્ષિત રીતે સમાપ્ત કરો</string>
+    <string name="profile_delete_title">એકાઉન્ટ કાઢી નાખો</string>
+    <string name="profile_delete_subtitle">તમારું એકાઉન્ટ અને લિસ્ટિંગ ડેટા કાયમી રીતે કાઢી નાખો</string>
+    <string name="profile_delete_action">એકાઉન્ટ કાઢી નાખો</string>
+    <string name="profile_delete_coming_soon">એકાઉન્ટ કાઢી નાખવું પછીના બિલ્ડમાં ઉપલબ્ધ થશે.</string>
 
     <string name="brand_name">PGPulse</string>
     <string name="brand_mark">PG</string>
@@ -122,6 +166,64 @@
     <string name="lead_status_visited">વિઝિટ કરી</string>
     <string name="lead_status_converted">કન્વર્ટેડ</string>
     <string name="lead_status_closed">બંધ</string>
+
+    <!-- Properties (static) -->
+    <string name="properties_title">મારી પ્રોપર્ટીઝ</string>
+    <string name="properties_area_gender">%1$s · %2$s</string>
+    <string name="properties_price_mo">%1$s/મહિનો</string>
+    <string name="properties_reviews">%1$d સમીક્ષાઓ</string>
+    <string name="properties_view_listing">લિસ્ટિંગ જુઓ</string>
+    <string name="properties_edit">સંપાદિત કરો</string>
+    <string name="properties_update_vacancy">ખાલી બેડ અપડેટ</string>
+    <string name="properties_add_pg_coming_soon">પીજી ઉમેરવાનું પછીના બિલ્ડમાં ઉપલબ્ધ થશે.</string>
+    <string name="properties_view_coming_soon">લિસ્ટિંગ જોવું પછીના બિલ્ડમાં ઉપલબ્ધ થશે.</string>
+    <string name="properties_edit_coming_soon">પીજી સંપાદન — સુવિધા વિકાસમાં છે.</string>
+    <string name="properties_empty_title">હજુ કોઈ પ્રોપર્ટી નથી</string>
+    <string name="properties_empty_subtitle">લીડ્સ મેળવવા માટે તમારી પહેલી પીજી ઉમેરો.</string>
+    <string name="properties_empty_action">તમારી પહેલી પીજી ઉમેરો</string>
+    <string name="property_status_published">પ્રકાશિત</string>
+    <string name="property_status_draft">ડ્રાફ્ટ</string>
+    <string name="property_status_paused">થોભાવેલી</string>
+    <string name="property_status_pending">બાકી</string>
+    <string name="property_status_rejected">નકારેલી</string>
+
+    <!-- Leads (static) -->
+    <string name="leads_title">લીડ્સ</string>
+    <string name="leads_tab_all">બધી</string>
+    <string name="leads_empty_title">આ શ્રેણીમાં કોઈ લીડ નથી</string>
+    <string name="leads_empty_subtitle">પૂછપરછ આવે ત્યારે લીડ્સ અહીં દેખાશે.</string>
+
+    <!-- Visits (static) -->
+    <string name="visits_title">વિઝિટ્સ</string>
+    <string name="visits_datetime">%1$s · %2$s</string>
+    <string name="visits_message_quote">\"%1$s\"</string>
+    <string name="visits_call_cd">મુલાકાતીને કૉલ કરો</string>
+    <string name="visits_empty_title">હજુ કોઈ વિઝિટ વિનંતી નથી</string>
+    <string name="visits_empty_subtitle">વપરાશકર્તાઓની વિઝિટ વિનંતીઓ અહીં દેખાશે.</string>
+    <string name="visit_status_requested">વિનંતી</string>
+    <string name="visit_status_confirmed">પુષ્ટિ</string>
+    <string name="visit_status_rescheduled">ફરીથી નિર્ધારિત</string>
+    <string name="visit_status_completed">પૂર્ણ</string>
+    <string name="visit_status_cancelled">રદ</string>
+    <string name="visit_status_no_show">હાજર નહીં</string>
+
+    <!-- Analytics (static) -->
+    <string name="analytics_title">એનાલિટિક્સ</string>
+    <string name="analytics_stat_profile_views">પ્રોફાઇલ વ્યૂઝ</string>
+    <string name="analytics_stat_total_leads">કુલ લીડ્સ</string>
+    <string name="analytics_stat_phone_clicks">ફોન ક્લિક્સ</string>
+    <string name="analytics_stat_whatsapp_clicks">વોટ્સએપ ક્લિક્સ</string>
+    <string name="analytics_trend_vs_last_week">↑ %1$d%% ગયા અઠવાડિયા કરતાં</string>
+    <string name="analytics_chart_title">વ્યૂઝ અને લીડ્સ — છેલ્લા 7 દિવસ</string>
+    <string name="analytics_legend_views">વ્યૂઝ</string>
+    <string name="analytics_legend_leads">લીડ્સ</string>
+    <string name="analytics_day_mon">સોમ</string>
+    <string name="analytics_day_tue">મંગળ</string>
+    <string name="analytics_day_wed">બુધ</string>
+    <string name="analytics_day_thu">ગુરુ</string>
+    <string name="analytics_day_fri">શુક્ર</string>
+    <string name="analytics_day_sat">શનિ</string>
+    <string name="analytics_day_sun">રવિ</string>
 
     <!-- Common errors -->
     <string name="error_access_denied">Access denied</string>

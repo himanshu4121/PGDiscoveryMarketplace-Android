@@ -5,9 +5,9 @@ import android.net.Uri
 import android.widget.Toast
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -43,17 +43,13 @@ import com.pgdiscovery.marketplace.core.ui.components.AppStatAccent
 import com.pgdiscovery.marketplace.core.ui.components.AppStatCard
 import com.pgdiscovery.marketplace.core.ui.components.AppSurfaceCard
 import com.pgdiscovery.marketplace.core.ui.components.AppTextButton
-import com.pgdiscovery.marketplace.core.ui.components.AppTonalButton
 import com.pgdiscovery.marketplace.core.ui.navigation.AppNavigationItem
 import com.pgdiscovery.marketplace.core.ui.navigation.mainAppNavigationItems
 import com.pgdiscovery.marketplace.core.ui.preview.AppBasePreview
 import com.pgdiscovery.marketplace.core.ui.preview.AppScreenPreviews
-import com.pgdiscovery.marketplace.data.owner.OwnerLeadStatus
-import com.pgdiscovery.marketplace.data.owner.OwnerLeadSummary
 import com.pgdiscovery.marketplace.data.owner.OwnerPropertySummary
+import com.pgdiscovery.marketplace.feature.owner.OwnerLeadCard
 import com.pgdiscovery.marketplace.feature.owner.OwnerMainTabScaffold
-import java.text.NumberFormat
-import java.util.Locale
 
 @Composable
 fun DashboardScreen(
@@ -132,12 +128,12 @@ fun DashboardContent(
             .fillMaxSize()
             .verticalScroll(rememberScrollState())
             .padding(horizontal = spacing.md)
-            .padding(top = spacing.sm, bottom = spacing.sm),
+            .padding(top = spacing.sm, bottom = spacing.md),
         verticalArrangement = Arrangement.spacedBy(spacing.sm),
     ) {
         Row(
             modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.SpaceBetween,
+            horizontalArrangement = Arrangement.spacedBy(spacing.sm),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Column(modifier = Modifier.weight(1f)) {
@@ -156,14 +152,18 @@ fun DashboardContent(
             AppPrimaryButton(
                 text = stringResource(R.string.dashboard_add_pg),
                 onClick = { onEvent(DashboardEvent.AddPg) },
-                modifier = Modifier.width(120.dp),
-                height = 40.dp,
+                fillMaxWidth = false,
+                height = spacing.xl + spacing.sm,
+                contentPadding = PaddingValues(
+                    horizontal = spacing.md,
+                    vertical = 0.dp,
+                ),
                 leadingIcon = {
                     Icon(
                         painter = painterResource(R.drawable.ic_add),
                         contentDescription = null,
                         tint = MaterialTheme.colorScheme.onPrimary,
-                        modifier = Modifier.size(16.dp),
+                        modifier = Modifier.size(spacing.md),
                     )
                 },
             )
@@ -242,7 +242,7 @@ fun DashboardContent(
                 )
             } else {
                 data.recentLeads.forEach { lead ->
-                    LeadCard(
+                    OwnerLeadCard(
                         lead = lead,
                         onCall = { onEvent(DashboardEvent.CallLead(lead.userPhone)) },
                         onWhatsApp = { onEvent(DashboardEvent.WhatsAppLead(lead)) },
@@ -375,139 +375,6 @@ private fun VacancyCard(
             }
         }
     }
-}
-
-@Composable
-private fun LeadCard(
-    lead: OwnerLeadSummary,
-    onCall: () -> Unit,
-    onWhatsApp: () -> Unit,
-    onMarkContacted: () -> Unit,
-    onScheduleVisit: () -> Unit,
-    modifier: Modifier = Modifier,
-) {
-    val spacing = MaterialTheme.spacing
-    val currency = NumberFormat.getCurrencyInstance(Locale("en", "IN")).apply {
-        maximumFractionDigits = 0
-    }
-
-    Column(
-        modifier = modifier
-            .fillMaxWidth()
-            .background(MaterialTheme.appColors.surfaceBase, MaterialTheme.shapes.medium)
-            .border(1.dp, MaterialTheme.appColors.borderSubtle, MaterialTheme.shapes.medium)
-            .padding(spacing.sm + spacing.xs),
-    ) {
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.SpaceBetween,
-        ) {
-            Column(modifier = Modifier.weight(1f)) {
-                Row(
-                    horizontalArrangement = Arrangement.spacedBy(spacing.sm),
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    Text(
-                        text = lead.userName,
-                        style = MaterialTheme.typography.bodyMedium.copy(fontWeight = FontWeight.SemiBold),
-                        color = MaterialTheme.appColors.textPrimary,
-                    )
-                    LeadStatusChip(lead.status)
-                }
-                Text(
-                    text = stringResource(
-                        R.string.dashboard_lead_meta,
-                        lead.roomType,
-                        currency.format(lead.budget),
-                        lead.moveInDate,
-                    ),
-                    style = MaterialTheme.typography.labelSmall,
-                    color = MaterialTheme.appColors.textSecondary,
-                    modifier = Modifier.padding(top = spacing.xxs),
-                )
-                Text(
-                    text = stringResource(
-                        R.string.dashboard_lead_property_ago,
-                        lead.propertyName,
-                        lead.timeAgo,
-                    ),
-                    style = MaterialTheme.typography.labelSmall,
-                    color = MaterialTheme.appColors.textTertiary,
-                    modifier = Modifier.padding(top = spacing.xxs),
-                )
-            }
-            Row {
-                IconButton(onClick = onCall, modifier = Modifier.size(32.dp)) {
-                    Icon(
-                        painter = painterResource(R.drawable.ic_nav_visits),
-                        contentDescription = stringResource(R.string.dashboard_call_cd),
-                        tint = MaterialTheme.appColors.textSecondary,
-                        modifier = Modifier.size(16.dp),
-                    )
-                }
-                IconButton(onClick = onWhatsApp, modifier = Modifier.size(32.dp)) {
-                    Icon(
-                        painter = painterResource(R.drawable.ic_home_bell),
-                        contentDescription = stringResource(R.string.dashboard_whatsapp_cd),
-                        tint = MaterialTheme.appColors.success,
-                        modifier = Modifier.size(16.dp),
-                    )
-                }
-            }
-        }
-        if (lead.status == OwnerLeadStatus.New) {
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .horizontalScroll(rememberScrollState())
-                    .padding(top = spacing.sm),
-                horizontalArrangement = Arrangement.spacedBy(spacing.sm),
-            ) {
-                AppTonalButton(
-                    text = stringResource(R.string.dashboard_mark_contacted),
-                    onClick = onMarkContacted,
-                    height = 32.dp,
-                    modifier = Modifier.width(140.dp),
-                )
-                AppTonalButton(
-                    text = stringResource(R.string.dashboard_schedule_visit),
-                    onClick = onScheduleVisit,
-                    height = 32.dp,
-                    modifier = Modifier.width(140.dp),
-                    containerColor = MaterialTheme.appColors.surfaceTinted,
-                )
-            }
-        }
-    }
-}
-
-@Composable
-private fun LeadStatusChip(status: OwnerLeadStatus) {
-    val (bg, fg) = when (status) {
-        OwnerLeadStatus.New -> MaterialTheme.appColors.infoContainer to MaterialTheme.appColors.info
-        OwnerLeadStatus.Contacted,
-        OwnerLeadStatus.VisitScheduled,
-        -> MaterialTheme.appColors.warningContainer to MaterialTheme.appColors.warning
-        OwnerLeadStatus.Converted -> MaterialTheme.appColors.successContainer to MaterialTheme.appColors.success
-        OwnerLeadStatus.Visited -> MaterialTheme.appColors.surfaceSubtle to MaterialTheme.appColors.textSecondary
-        OwnerLeadStatus.Closed -> MaterialTheme.appColors.surfaceSubtle to MaterialTheme.appColors.textTertiary
-    }
-    val label = when (status) {
-        OwnerLeadStatus.New -> stringResource(R.string.lead_status_new)
-        OwnerLeadStatus.Contacted -> stringResource(R.string.lead_status_contacted)
-        OwnerLeadStatus.VisitScheduled -> stringResource(R.string.lead_status_visit_scheduled)
-        OwnerLeadStatus.Visited -> stringResource(R.string.lead_status_visited)
-        OwnerLeadStatus.Converted -> stringResource(R.string.lead_status_converted)
-        OwnerLeadStatus.Closed -> stringResource(R.string.lead_status_closed)
-    }
-    Text(
-        text = label,
-        style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Medium),
-        color = fg,
-        modifier = Modifier
-            .background(bg, MaterialTheme.shapes.small)
-            .padding(horizontal = MaterialTheme.spacing.sm, vertical = MaterialTheme.spacing.xxs),
-    )
 }
 
 @AppScreenPreviews

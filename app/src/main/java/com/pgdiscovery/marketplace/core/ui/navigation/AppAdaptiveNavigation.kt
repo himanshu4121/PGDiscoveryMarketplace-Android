@@ -15,6 +15,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Badge
 import androidx.compose.material3.BadgedBox
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBar
@@ -30,6 +31,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -58,55 +60,62 @@ fun AppBottomNavigationBar(
     val selectedColor = MaterialTheme.colorScheme.primary
     val unselectedColor = colors.textSecondary
 
+    // Flush rectangle + top divider so the bar does not float over scroll content
+    // (large rounded shape + draw.shadow previously overlapped vacancy/lead cards).
     Surface(
-        modifier = modifier
-            .fillMaxWidth()
-            .shadow(elevation = MaterialTheme.spacing.sm),
+        modifier = modifier.fillMaxWidth(),
         color = containerColor,
-        border = BorderStroke(width = 0.5.dp, color = colors.borderSubtle),
-        shape = MaterialTheme.shapes.large,
+        shape = RectangleShape,
+        tonalElevation = 0.dp,
+        shadowElevation = 0.dp,
     ) {
-        NavigationBar(
-            containerColor = containerColor,
-            tonalElevation = 0.dp,
-            modifier = Modifier.fillMaxWidth(),
-        ) {
-            items.forEach { item ->
-                val isSelected = item.id == selectedItemId
-                val label = item.resolvedLabel()
+        Column(modifier = Modifier.fillMaxWidth()) {
+            HorizontalDivider(
+                thickness = 0.5.dp,
+                color = colors.borderSubtle,
+            )
+            NavigationBar(
+                containerColor = containerColor,
+                tonalElevation = 0.dp,
+                modifier = Modifier.fillMaxWidth(),
+            ) {
+                items.forEach { item ->
+                    val isSelected = item.id == selectedItemId
+                    val label = item.resolvedLabel()
 
-                NavigationBarItem(
-                    selected = isSelected,
-                    onClick = { onItemSelected(item) },
-                    icon = {
-                        NavigationItemIconWithBadge(
-                            item = item,
-                            isSelected = isSelected,
-                            selectedColor = selectedColor,
-                            unselectedColor = unselectedColor,
-                            accentColor = selectedColor,
-                        )
-                    },
-                    label = {
-                        Text(
-                            text = label,
-                            style = MaterialTheme.typography.labelSmall.copy(
-                                fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
-                            ),
-                            maxLines = 1,
-                            overflow = TextOverflow.Ellipsis,
-                        )
-                    },
-                    alwaysShowLabel = true,
-                    colors = NavigationBarItemDefaults.colors(
-                        selectedIconColor = selectedColor,
-                        selectedTextColor = selectedColor,
-                        unselectedIconColor = unselectedColor,
-                        unselectedTextColor = unselectedColor,
-                        // Selection is shown only via icon/text tint — no pill background.
-                        indicatorColor = Color.Transparent,
-                    ),
-                )
+                    NavigationBarItem(
+                        selected = isSelected,
+                        onClick = { onItemSelected(item) },
+                        icon = {
+                            NavigationItemIconWithBadge(
+                                item = item,
+                                isSelected = isSelected,
+                                selectedColor = selectedColor,
+                                unselectedColor = unselectedColor,
+                                accentColor = selectedColor,
+                            )
+                        },
+                        label = {
+                            Text(
+                                text = label,
+                                style = MaterialTheme.typography.labelSmall.copy(
+                                    fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
+                                ),
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                            )
+                        },
+                        alwaysShowLabel = true,
+                        colors = NavigationBarItemDefaults.colors(
+                            selectedIconColor = selectedColor,
+                            selectedTextColor = selectedColor,
+                            unselectedIconColor = unselectedColor,
+                            unselectedTextColor = unselectedColor,
+                            // Selection is shown only via icon/text tint — no pill background.
+                            indicatorColor = Color.Transparent,
+                        ),
+                    )
+                }
             }
         }
     }
