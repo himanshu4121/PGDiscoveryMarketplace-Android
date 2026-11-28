@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Themed / monochrome launcher glyph: PGPulse "PG" mark. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <path
+        android:fillColor="#FF000000"
+        android:pathData="M36,38h8.2c6.6,0 11,3.5 11,9.2c0,5.7 -4.4,9.2 -11,9.2H41.6V70H36V38zM41.6,43.2v8.4h2.4c3.2,0 5.2,-1.5 5.2,-4.2c0,-2.7 -2,-4.2 -5.2,-4.2H41.6z" />
+
+    <path
+        android:fillColor="#FF000000"
+        android:pathData="M72.5,48.5c-0.6,-3.6 -3.5,-6.2 -7.7,-6.2c-5.1,0 -8.7,4 -8.7,9.7c0,5.8 3.6,9.7 8.9,9.7c3.9,0 6.8,-2 7.8,-5.3l-5.1,-0.2c-0.5,1.3 -1.6,2.1 -3,2.1c-2.5,0 -4,-1.9 -4.1,-5h12.5c0.1,-0.6 0.1,-1.2 0.1,-1.8c0,-1.1 -0.1,-2.1 -0.3,-3zM61.9,51.8c0.3,-2.7 2,-4.3 4,-4.3c1.9,0 3.4,1.5 3.5,4.3H61.9z" />
+
+    <path
+        android:fillColor="#FF000000"
+        android:pathData="M36,74h36a2.5,2.5 0 0 1 0,5h-36a2.5,2.5 0 0 1 0,-5z" />
+</vector>

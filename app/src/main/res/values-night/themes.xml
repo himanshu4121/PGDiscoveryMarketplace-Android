@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.PGDiscoveryMarketplace" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/md_theme_dark_background</item>
+        <item name="android:colorPrimary">@color/md_theme_dark_primary</item>
+        <item name="android:colorPrimaryDark">@color/indigo_800</item>
+        <item name="android:colorAccent">@color/md_theme_dark_secondary</item>
+        <item name="android:textColorPrimary">@color/md_theme_dark_text_primary</item>
+        <item name="android:textColorSecondary">@color/md_theme_dark_text_secondary</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowDrawsSystemBarBackgrounds">true</item>
+
+        <!-- Semantic attrs → dark tokens -->
+        <item name="colorBrandPrimary">@color/md_theme_dark_primary</item>
+        <item name="colorBrandSecondary">@color/md_theme_dark_secondary</item>
+        <item name="colorBrandAccent">@color/md_theme_dark_accent</item>
+        <item name="colorSuccess">@color/md_theme_dark_success</item>
+        <item name="colorOnSuccess">@color/md_theme_dark_on_success</item>
+        <item name="colorSuccessContainer">@color/md_theme_dark_success_container</item>
+        <item name="colorWarning">@color/md_theme_dark_warning</item>
+        <item name="colorOnWarning">@color/md_theme_dark_on_warning</item>
+        <item name="colorWarningContainer">@color/md_theme_dark_warning_container</item>
+        <item name="colorInfo">@color/md_theme_dark_info</item>
+        <item name="colorOnInfo">@color/md_theme_dark_on_info</item>
+        <item name="colorInfoContainer">@color/md_theme_dark_info_container</item>
+        <item name="colorBorderDefault">@color/md_theme_dark_border_default</item>
+        <item name="colorBorderSubtle">@color/md_theme_dark_border_subtle</item>
+        <item name="colorBorderStrong">@color/md_theme_dark_border_strong</item>
+        <item name="colorBorderFocus">@color/md_theme_dark_border_focus</item>
+        <item name="colorSurfaceBase">@color/md_theme_dark_surface_base</item>
+        <item name="colorSurfaceSubtle">@color/md_theme_dark_surface_subtle</item>
+        <item name="colorSurfaceElevated">@color/md_theme_dark_surface_elevated</item>
+        <item name="colorSurfaceTinted">@color/md_theme_dark_surface_tinted</item>
+        <item name="colorSurfaceDark">@color/md_theme_dark_surface_dark</item>
+        <item name="colorTextPrimary">@color/md_theme_dark_text_primary</item>
+        <item name="colorTextSecondary">@color/md_theme_dark_text_secondary</item>
+        <item name="colorTextTertiary">@color/md_theme_dark_text_tertiary</item>
+        <item name="colorTextDisabled">@color/md_theme_dark_text_disabled</item>
+    </style>
+
+    <!-- Match light surface_subtle for a continuous handoff into the branded Compose canvas -->
+    <style name="Theme.App.Starting" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/surface_subtle</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_splash_blank</item>
+        <item name="windowSplashScreenIconBackgroundColor">@color/surface_subtle</item>
+        <item name="postSplashScreenTheme">@style/Theme.PGDiscoveryMarketplace</item>
+    </style>
+</resources>

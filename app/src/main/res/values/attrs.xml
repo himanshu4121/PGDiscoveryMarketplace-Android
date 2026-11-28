@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Semantic color attributes. Resolve via theme so XML layouts never hardcode hex. -->
+    <attr name="colorBrandPrimary" format="color" />
+    <attr name="colorBrandSecondary" format="color" />
+    <attr name="colorBrandAccent" format="color" />
+    <attr name="colorSuccess" format="color" />
+    <attr name="colorOnSuccess" format="color" />
+    <attr name="colorSuccessContainer" format="color" />
+    <attr name="colorWarning" format="color" />
+    <attr name="colorOnWarning" format="color" />
+    <attr name="colorWarningContainer" format="color" />
+    <attr name="colorInfo" format="color" />
+    <attr name="colorOnInfo" format="color" />
+    <attr name="colorInfoContainer" format="color" />
+    <attr name="colorBorderDefault" format="color" />
+    <attr name="colorBorderSubtle" format="color" />
+    <attr name="colorBorderStrong" format="color" />
+    <attr name="colorBorderFocus" format="color" />
+    <attr name="colorSurfaceBase" format="color" />
+    <attr name="colorSurfaceSubtle" format="color" />
+    <attr name="colorSurfaceElevated" format="color" />
+    <attr name="colorSurfaceTinted" format="color" />
+    <attr name="colorSurfaceDark" format="color" />
+    <attr name="colorTextPrimary" format="color" />
+    <attr name="colorTextSecondary" format="color" />
+    <attr name="colorTextTertiary" format="color" />
+    <attr name="colorTextDisabled" format="color" />
+</resources>

@@ -1,4 +1,193 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">PG Discovery Marketplace</string>
+
+    <!-- Navigation — PG Owner primary tabs (website mobile bottom bar) -->
+    <string name="nav_dashboard">Dashboard</string>
+    <string name="nav_dashboard_cd">Dashboard tab</string>
+    <string name="nav_properties">Properties</string>
+    <string name="nav_properties_cd">Properties tab</string>
+    <string name="nav_leads">Leads</string>
+    <string name="nav_leads_cd">Leads tab</string>
+    <string name="nav_visits">Visits</string>
+    <string name="nav_visits_cd">Visits tab</string>
+    <string name="nav_analytics">Analytics</string>
+    <string name="nav_analytics_cd">Analytics tab</string>
+    <string name="nav_subscription">Subscription</string>
+    <string name="nav_profile">Profile</string>
+    <string name="nav_badge_overflow">9+</string>
+
+    <!-- Owner feature placeholders -->
+    <string name="dashboard_placeholder_title">Owner Dashboard</string>
+    <string name="dashboard_placeholder_subtitle">Manage your properties and leads. Stats, quick vacancy, and recent leads will appear here.</string>
+    <string name="properties_placeholder_title">Properties</string>
+    <string name="properties_placeholder_subtitle">Your PG listings, vacancy, and status will appear here.</string>
+    <string name="leads_placeholder_title">Leads</string>
+    <string name="leads_placeholder_subtitle">Enquiries and lead status filters will appear here.</string>
+    <string name="visits_placeholder_title">Visits</string>
+    <string name="visits_placeholder_subtitle">Scheduled property visits will appear here.</string>
+    <string name="analytics_placeholder_title">Analytics</string>
+    <string name="analytics_placeholder_subtitle">Views, leads, and conversion insights will appear here.</string>
+    <string name="subscription_placeholder_title">Subscription</string>
+    <string name="subscription_placeholder_subtitle">Your plan and upgrade options will appear here.</string>
+    <string name="profile_placeholder_title">Profile</string>
+    <string name="profile_placeholder_subtitle">Account and business settings will appear here.</string>
+    <string name="profile_logout">Sign out</string>
+
+    <!-- Brand -->
+    <string name="brand_name">PGPulse</string>
+    <string name="brand_mark">PG</string>
+
+    <!-- Login (static) -->
+    <string name="login_title">Welcome back</string>
+    <string name="login_subtitle">Sign in to your account to continue</string>
+    <string name="login_demo_title">Demo credentials (for quick testing)</string>
+    <string name="login_demo_owner">Owner</string>
+    <string name="login_email_label">Email</string>
+    <string name="login_email_placeholder">you@example.com</string>
+    <string name="login_password_label">Password</string>
+    <string name="login_password_placeholder">Enter your password</string>
+    <string name="login_forgot_password">Forgot password?</string>
+    <string name="login_forgot_static_message">Password reset will be available when the API is connected.</string>
+    <string name="login_sign_in">Sign In</string>
+    <string name="login_no_account">Don\'t have an account?</string>
+    <string name="login_create_owner_account">Create owner account</string>
+    <string name="login_error_email_required">Please enter your email address.</string>
+    <string name="login_error_password_required">Please enter your password.</string>
+    <string name="login_error_invalid_credentials">Login failed. Please check your credentials.</string>
+
+    <!-- Owner signup (static) -->
+    <string name="owner_signup_title">Create Owner Account</string>
+    <string name="owner_signup_subtitle">Start receiving leads from day one</string>
+    <string name="owner_signup_hero_title">Fill your vacancies with quality leads.</string>
+    <string name="owner_signup_hero_subtitle">Join 500+ PG owners in Ahmedabad. Get genuine leads, manage vacancies, track visits.</string>
+    <string name="owner_signup_stat_owners_value">500+</string>
+    <string name="owner_signup_stat_owners_label">Active Owners</string>
+    <string name="owner_signup_stat_leads_value">10,000+</string>
+    <string name="owner_signup_stat_leads_label">Monthly Leads</string>
+    <string name="owner_signup_copyright">© 2026 PGPulse. All rights reserved.</string>
+    <string name="owner_signup_name_label">Your Name</string>
+    <string name="owner_signup_name_placeholder">Ramesh Patel</string>
+    <string name="owner_signup_business_label">PG / Business Name</string>
+    <string name="owner_signup_business_placeholder">Shree Residency</string>
+    <string name="owner_signup_email_label">Email</string>
+    <string name="owner_signup_phone_label">Mobile Number</string>
+    <string name="owner_signup_phone_placeholder">9876543210</string>
+    <string name="owner_signup_phone_hint">10-digit Indian mobile (+91)</string>
+    <string name="owner_signup_phone_prefix">+91</string>
+    <string name="owner_signup_password_label">Password</string>
+    <string name="owner_signup_password_placeholder">Min. 8 characters</string>
+    <string name="owner_signup_confirm_password_label">Confirm Password</string>
+    <string name="owner_signup_confirm_password_placeholder">Confirm your password</string>
+    <string name="owner_signup_submit">Create Owner Account</string>
+    <string name="owner_signup_have_account">Already have an account?</string>
+    <string name="owner_signup_sign_in">Sign in</string>
+    <string name="owner_signup_verify_title">Verify your owner account</string>
+    <string name="owner_signup_verify_message">We\'ve sent a verification link to %1$s. Please confirm your email to activate your listing dashboard.</string>
+    <string name="owner_signup_back_to_sign_in">Back to Sign In</string>
+    <string name="owner_signup_error_name">Owner name is required</string>
+    <string name="owner_signup_error_email">Email is required</string>
+    <string name="owner_signup_error_email_invalid">Enter a valid email address</string>
+    <string name="owner_signup_error_phone">Mobile number is required</string>
+    <string name="owner_signup_error_phone_invalid">Enter a valid 10-digit Indian mobile number</string>
+    <string name="owner_signup_error_password">Password is required</string>
+    <string name="owner_signup_error_password_short">Password must be at least 8 characters</string>
+    <string name="owner_signup_error_password_mismatch">Passwords do not match</string>
+
+    <!-- Dashboard (static) -->
+    <string name="dashboard_title">Owner Dashboard</string>
+    <string name="dashboard_subtitle">Manage your properties and leads</string>
+    <string name="dashboard_add_pg">Add PG</string>
+    <string name="dashboard_add_pg_coming_soon">Add PG will be available in a later build.</string>
+    <string name="dashboard_stat_active_pgs">Active PGs</string>
+    <string name="dashboard_stat_available_beds">Available Beds</string>
+    <string name="dashboard_stat_total_leads">Total Leads</string>
+    <string name="dashboard_stat_new_leads">New Leads</string>
+    <string name="dashboard_stat_trend">↑ 12% vs last week</string>
+    <string name="dashboard_quick_vacancy">Quick Vacancy Update</string>
+    <string name="dashboard_manage">Manage</string>
+    <string name="dashboard_recent_leads">Recent Leads</string>
+    <string name="dashboard_view_all">View all</string>
+    <string name="dashboard_no_leads">No leads yet. Your PG listing will start getting leads once published.</string>
+    <string name="dashboard_beds_available">%1$d available</string>
+    <string name="dashboard_beds_full">Full</string>
+    <string name="dashboard_vacancy_updated">Vacancy updated.</string>
+    <string name="dashboard_lead_updated">Lead status updated.</string>
+    <string name="dashboard_lead_meta">%1$s · %2$s · %3$s</string>
+    <string name="dashboard_lead_property_ago">%1$s · %2$s</string>
+    <string name="dashboard_mark_contacted">Mark Contacted</string>
+    <string name="dashboard_schedule_visit">Schedule Visit</string>
+    <string name="dashboard_call_cd">Call lead</string>
+    <string name="dashboard_whatsapp_cd">WhatsApp lead</string>
+    <string name="dashboard_whatsapp_unavailable">WhatsApp is not available on this device.</string>
+    <string name="lead_status_new">New</string>
+    <string name="lead_status_contacted">Contacted</string>
+    <string name="lead_status_visit_scheduled">Visit Scheduled</string>
+    <string name="lead_status_visited">Visited</string>
+    <string name="lead_status_converted">Converted</string>
+    <string name="lead_status_closed">Closed</string>
+
+    <!-- Common errors -->
+    <string name="error_access_denied">Access denied</string>
+    <string name="error_network">No internet connection</string>
+    <string name="error_connection_timeout">Connection timed out</string>
+    <string name="error_something_went_wrong">Something went wrong</string>
+    <string name="error_server_with_code">Server error (%1$d)</string>
+
+    <!-- RBAC -->
+    <string name="rbac_access_denied_title">Access denied</string>
+    <string name="rbac_access_denied_message">You do not have permission to view this screen.</string>
+    <string name="more_logout_cancel">Go back</string>
+
+    <!-- Language -->
+    <string name="language_english">English</string>
+    <string name="language_gujarati">Gujarati</string>
+    <string name="language_hindi">Hindi</string>
+    <string name="language_selector_cd">Change language</string>
+    <string name="login_language_sheet_title">Select language</string>
+
+    <!-- Permissions -->
+    <string name="permission_notifications_title">Enable notifications</string>
+    <string name="permission_notifications_message">Stay up to date with important marketplace alerts.</string>
+    <string name="permission_notifications_settings_message">Notifications are disabled. Open settings to enable them.</string>
+    <string name="permission_camera_title">Camera access</string>
+    <string name="permission_camera_message">Camera access is needed to capture photos.</string>
+    <string name="permission_camera_settings_message">Camera permission is disabled. Open settings to enable it.</string>
+    <string name="permission_allow">Allow</string>
+    <string name="permission_not_now">Not now</string>
+    <string name="permission_open_settings">Open settings</string>
+
+    <!-- Notifications channel -->
+    <string name="notification_channel_general_name">General</string>
+    <string name="notification_channel_general_description">General marketplace notifications</string>
+
+    <!-- Shared UI (core components) -->
+    <string name="action_retry">Retry</string>
+    <string name="empty_options">No options available</string>
+    <string name="bottom_sheet_close_cd">Close</string>
+    <string name="login_hide_password">Hide password</string>
+    <string name="login_show_password">Show password</string>
+    <string name="login_forgot_sheet_title">Forgot password</string>
+    <string name="login_forgot_sheet_message">Contact your administrator to reset your password.</string>
+    <string name="customers_clear_search_cd">Clear search</string>
+    <string name="customers_filter_cd">Filter</string>
+    <string name="customers_filters_title">Filters</string>
+    <string name="customers_filters_applied_count">%1$d applied</string>
+    <string name="customers_filters_apply">Apply</string>
+    <string name="delivery_back_cd">Navigate up</string>
+    <string name="sales_details_more_options">More options</string>
+    <string name="sales_details_cancel_dialog_title">Cancel order?</string>
+    <string name="sales_details_cancel_dialog_message">Cancel %1$s? This cannot be undone. Provide a reason to continue.</string>
+    <string name="sales_details_cancel_reason_label">Reason</string>
+    <string name="sales_details_cancel_reason_placeholder">Enter cancellation reason</string>
+    <string name="sales_details_btn_keep_order">Keep</string>
+    <string name="sales_details_btn_confirm_cancel">Confirm cancel</string>
+    <string name="add_customer_title">Add customer</string>
+    <string name="add_customer_save">Save</string>
+    <string name="image_viewer_loading">Loading…</string>
+    <string name="image_viewer_error">Unable to load image</string>
+    <string name="image_viewer_close_cd">Close image</string>
+    <string name="user_settings_logs_empty">No logs available</string>
+    <string name="user_settings_share_logs_chooser">Share logs</string>
+    <string name="user_settings_share_logs_failed">Unable to share logs</string>
 </resources>

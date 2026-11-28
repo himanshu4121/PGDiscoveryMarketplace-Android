@@ -1,4 +1,306 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="ic_launcher_background">#3D5AFE</color>
+
+    <!-- =====================================================================
+         BRAND PALETTE — Navy (Primary) — aligned to PGPulse web #1B3A6B
+         Resource names keep indigo_* for compatibility; hexes are navy.
+         Change indigo_500 (or brand_primary) to retheme the entire app.
+         ===================================================================== -->
+    <color name="indigo_50">#FFEFF6FF</color><!-- web secondary -->
+    <color name="indigo_100">#FFDBEAFE</color>
+    <color name="indigo_200">#FFBFDBFE</color>
+    <color name="indigo_300">#FF93C5FD</color>
+    <color name="indigo_400">#FF3B5A8C</color>
+    <color name="indigo_500">#FF1B3A6B</color><!-- Base / Primary Brand Color (PGPulse) -->
+    <color name="indigo_600">#FF163058</color>
+    <color name="indigo_700">#FF122847</color>
+    <color name="indigo_800">#FF0F2347</color><!-- web hero / footer navy -->
+    <color name="grey_sec">#FF64748B</color>
+
+    <!-- =====================================================================
+         BRAND PALETTE — Soft Blue (Secondary) — web #EFF6FF wash
+         ===================================================================== -->
+    <color name="teal_50">#FFEFF6FF</color>
+    <color name="teal_100">#FFDBEAFE</color>
+    <color name="teal_200">#FFBFDBFE</color>
+    <color name="teal_300">#FF93C5FD</color>
+    <color name="teal_400">#FF60A5FA</color>
+    <color name="teal_500">#FF3B82F6</color><!-- Base / Secondary Brand Color -->
+    <color name="teal_600">#FF2563EB</color>
+    <color name="teal_700">#FF1D4ED8</color>
+    <color name="teal_800">#FF1B3A6B</color>
+
+    <!-- =====================================================================
+         BRAND PALETTE — Orange (Accent) — aligned to PGPulse web #F97316
+         ===================================================================== -->
+    <color name="coral_50">#FFFFF7ED</color>
+    <color name="coral_100">#FFFFEDD5</color>
+    <color name="coral_200">#FFFED7AA</color>
+    <color name="coral_300">#FFFDBA74</color>
+    <color name="coral_400">#FFFB923C</color>
+    <color name="coral_500">#FFF97316</color><!-- Base / Accent Color (PGPulse) -->
+    <color name="coral_600">#FFEA580C</color>
+    <color name="coral_700">#FFC2410C</color>
+
+    <!-- =====================================================================
+         BRAND PALETTE — Neutral (Surface & Text) — PGPulse slate
+         ===================================================================== -->
+    <color name="neutral_50">#FFF8F9FB</color><!-- web background -->
+    <color name="neutral_100">#FFF1F5F9</color><!-- web muted -->
+    <color name="neutral_200">#FFE2E8F0</color><!-- web border -->
+    <color name="neutral_300">#FFE2E8F0</color>
+    <color name="neutral_400">#FFCBD5E1</color>
+    <color name="neutral_500">#FF94A3B8</color><!-- Base Neutral -->
+    <color name="neutral_600">#FF64748B</color><!-- web muted-foreground -->
+    <color name="neutral_700">#FF374151</color><!-- web label / idle nav -->
+    <color name="neutral_800">#FF1E293B</color>
+    <color name="neutral_900">#FF111827</color><!-- web foreground -->
+
+    <!-- Border strong — web slate-300 -->
+    <color name="neutral_400_border">#FFCBD5E1</color>
+
+    <!-- =====================================================================
+         SEMANTIC — Status (Error / Success / Warning / Info) — PGPulse tokens
+         ===================================================================== -->
+    <color name="semantic_error">#FFEF4444</color>
+    <color name="semantic_error_light">#FFFEF2F2</color>
+    <color name="semantic_success">#FF10B981</color>
+    <color name="semantic_success_light">#FFECFDF5</color>
+    <color name="semantic_warning">#FFF59E0B</color>
+    <color name="semantic_warning_light">#FFFFFBEB</color>
+    <color name="semantic_info">#FF3B82F6</color>
+    <color name="semantic_info_light">#FFEFF6FF</color>
+
+    <!-- App-wide Explicit Status Tokens -->
+    <color name="status_confirmed">@color/semantic_info</color>
+    <color name="status_confirmed_container">@color/semantic_info_light</color>
+    <color name="status_partially_fulfilled">@color/semantic_warning</color>
+    <color name="status_partially_fulfilled_container">@color/semantic_warning_light</color>
+    <color name="status_fulfilled">@color/semantic_success</color>
+    <color name="status_fulfilled_container">@color/semantic_success_light</color>
+    <color name="status_cancelled">@color/semantic_error</color>
+    <color name="status_cancelled_container">@color/semantic_error_light</color>
+    <color name="pdf_badge_container">#FFFFF1F1</color>
+
+    <!-- =====================================================================
+         SEMANTIC — Border tokens
+         ===================================================================== -->
+    <color name="border_default">@color/neutral_300</color><!-- #E3E4EC -->
+    <color name="border_subtle">@color/neutral_200</color><!-- #E8E9F0 -->
+    <color name="border_strong">@color/neutral_400_border</color><!-- #C9CAD5 -->
+    <color name="border_focus">@color/indigo_500</color><!-- #1B3A6B -->
+
+    <!-- =====================================================================
+         SEMANTIC — Surface tokens
+         ===================================================================== -->
+    <color name="surface_base">@color/neutral_50</color><!-- #F8F9FB -->
+    <color name="surface_subtle">@color/neutral_100</color><!-- #F1F5F9 -->
+    <color name="surface_elevated">@color/white</color><!-- #FFFFFF -->
+    <color name="surface_tinted">@color/indigo_50</color><!-- #EFF6FF -->
+    <color name="surface_dark">@color/indigo_800</color><!-- #0F2347 -->
+
+    <!-- =====================================================================
+         BRAND SEEDS — single change points for app-wide rethemes
+         Point these at palette colors. Theme tokens below reference these seeds.
+         ===================================================================== -->
+    <color name="brand_primary">@color/indigo_500</color>
+    <color name="ic_launcher_background">#FF1B3A6B</color>
+    <color name="brand_primary_variant">@color/indigo_600</color>
+    <color name="brand_primary_container">@color/indigo_50</color>
+    <color name="brand_on_primary_container">@color/indigo_800</color>
+    <color name="brand_secondary">@color/teal_500</color>
+    <color name="brand_secondary_container">@color/teal_50</color>
+    <color name="brand_on_secondary_container">@color/teal_800</color>
+    <color name="brand_accent">@color/coral_500</color>
+    <color name="brand_accent_container">@color/coral_50</color>
+    <color name="brand_on_accent_container">@color/coral_700</color>
+    <color name="brand_text_primary">@color/neutral_900</color>
+    <color name="brand_text_secondary">@color/neutral_700</color>
+    <color name="brand_text_tertiary">@color/neutral_500</color>
+    <color name="brand_text_disabled">@color/neutral_400</color>
+
+    <!-- =====================================================================
+         Material 3 — Light theme tokens (Compose ColorScheme + XML)
+         ===================================================================== -->
+    <color name="md_theme_light_primary">@color/brand_primary</color>
+    <color name="md_theme_light_on_primary">@color/white</color>
+    <color name="md_theme_light_primary_container">@color/brand_primary_container</color>
+    <color name="md_theme_light_on_primary_container">@color/brand_on_primary_container</color>
+    <color name="md_theme_light_secondary">@color/brand_secondary</color>
+    <color name="md_theme_light_on_secondary">@color/white</color>
+    <color name="md_theme_light_secondary_container">@color/brand_secondary_container</color>
+    <color name="md_theme_light_on_secondary_container">@color/brand_on_secondary_container</color>
+    <color name="md_theme_light_tertiary">@color/brand_accent</color>
+    <color name="md_theme_light_on_tertiary">@color/white</color>
+    <color name="md_theme_light_tertiary_container">@color/brand_accent_container</color>
+    <color name="md_theme_light_on_tertiary_container">@color/brand_on_accent_container</color>
+    <color name="md_theme_light_background">@color/surface_base</color>
+    <color name="md_theme_light_on_background">@color/brand_text_primary</color>
+    <color name="md_theme_light_surface">@color/surface_elevated</color>
+    <color name="md_theme_light_on_surface">@color/brand_text_primary</color>
+    <color name="md_theme_light_surface_variant">@color/neutral_100</color>
+    <color name="md_theme_light_on_surface_variant">@color/brand_text_secondary</color>
+    <color name="md_theme_light_surface_tint">@color/brand_primary</color>
+    <color name="md_theme_light_inverse_surface">@color/neutral_900</color>
+    <color name="md_theme_light_inverse_on_surface">@color/neutral_50</color>
+    <color name="md_theme_light_inverse_primary">@color/indigo_200</color>
+    <color name="md_theme_light_outline">@color/border_default</color>
+    <color name="md_theme_light_outline_variant">@color/border_subtle</color>
+    <color name="md_theme_light_error">@color/semantic_error</color>
+    <color name="md_theme_light_on_error">@color/white</color>
+    <color name="md_theme_light_error_container">@color/semantic_error_light</color>
+    <color name="md_theme_light_on_error_container">@color/semantic_error</color>
+    <color name="md_theme_light_scrim">#FF000000</color>
+    <color name="md_theme_light_surface_bright">@color/white</color>
+    <color name="md_theme_light_surface_dim">@color/neutral_100</color>
+    <color name="md_theme_light_surface_container">@color/neutral_100</color>
+    <color name="md_theme_light_surface_container_high">@color/neutral_200</color>
+    <color name="md_theme_light_surface_container_highest">@color/neutral_300</color>
+    <color name="md_theme_light_surface_container_low">@color/neutral_50</color>
+    <color name="md_theme_light_surface_container_lowest">@color/white</color>
+
+    <!-- Light semantic extras (success / warning / info / borders / surfaces) -->
+    <color name="md_theme_light_success">@color/semantic_success</color>
+    <color name="md_theme_light_on_success">@color/white</color>
+    <color name="md_theme_light_success_container">@color/semantic_success_light</color>
+    <color name="md_theme_light_on_success_container">@color/semantic_success</color>
+    <color name="md_theme_light_warning">@color/semantic_warning</color>
+    <color name="md_theme_light_on_warning">@color/white</color>
+    <color name="md_theme_light_warning_container">@color/semantic_warning_light</color>
+    <color name="md_theme_light_on_warning_container">@color/semantic_warning</color>
+    <color name="md_theme_light_info">@color/semantic_info</color>
+    <color name="md_theme_light_on_info">@color/white</color>
+    <color name="md_theme_light_info_container">@color/semantic_info_light</color>
+    <color name="md_theme_light_on_info_container">@color/semantic_info</color>
+    <color name="md_theme_light_accent">@color/brand_accent</color>
+    <color name="md_theme_light_on_accent">@color/white</color>
+    <color name="md_theme_light_border_default">@color/border_default</color>
+    <color name="md_theme_light_border_subtle">@color/border_subtle</color>
+    <color name="md_theme_light_border_strong">@color/border_strong</color>
+    <color name="md_theme_light_border_focus">@color/border_focus</color>
+    <color name="md_theme_light_surface_base">@color/surface_base</color>
+    <color name="md_theme_light_surface_subtle">@color/surface_subtle</color>
+    <color name="md_theme_light_surface_elevated">@color/surface_elevated</color>
+    <color name="md_theme_light_surface_tinted">@color/surface_tinted</color>
+    <color name="md_theme_light_surface_dark">@color/surface_dark</color>
+    <color name="md_theme_light_text_primary">@color/brand_text_primary</color>
+    <color name="md_theme_light_text_secondary">@color/brand_text_secondary</color>
+    <color name="md_theme_light_text_tertiary">@color/brand_text_tertiary</color>
+    <color name="md_theme_light_text_disabled">@color/brand_text_disabled</color>
+
+    <!-- =====================================================================
+         Material 3 — Dark theme tokens
+         ===================================================================== -->
+    <color name="md_theme_dark_primary">@color/indigo_300</color>
+    <color name="md_theme_dark_on_primary">@color/indigo_800</color>
+    <color name="md_theme_dark_primary_container">@color/indigo_800</color>
+    <color name="md_theme_dark_on_primary_container">@color/indigo_100</color>
+    <color name="md_theme_dark_secondary">@color/teal_300</color>
+    <color name="md_theme_dark_on_secondary">@color/teal_800</color>
+    <color name="md_theme_dark_secondary_container">@color/teal_800</color>
+    <color name="md_theme_dark_on_secondary_container">@color/teal_100</color>
+    <color name="md_theme_dark_tertiary">@color/coral_300</color>
+    <color name="md_theme_dark_on_tertiary">@color/coral_700</color>
+    <color name="md_theme_dark_tertiary_container">@color/coral_700</color>
+    <color name="md_theme_dark_on_tertiary_container">@color/coral_100</color>
+    <color name="md_theme_dark_background">@color/neutral_900</color>
+    <color name="md_theme_dark_on_background">@color/neutral_50</color>
+    <color name="md_theme_dark_surface">@color/neutral_900</color>
+    <color name="md_theme_dark_on_surface">@color/neutral_50</color>
+    <color name="md_theme_dark_surface_variant">@color/neutral_800</color>
+    <color name="md_theme_dark_on_surface_variant">@color/neutral_400</color>
+    <color name="md_theme_dark_surface_tint">@color/indigo_300</color>
+    <color name="md_theme_dark_inverse_surface">@color/neutral_100</color>
+    <color name="md_theme_dark_inverse_on_surface">@color/neutral_800</color>
+    <color name="md_theme_dark_inverse_primary">@color/indigo_600</color>
+    <color name="md_theme_dark_outline">@color/neutral_700</color>
+    <color name="md_theme_dark_outline_variant">@color/neutral_800</color>
+    <color name="md_theme_dark_error">#FFFFB4AB</color>
+    <color name="md_theme_dark_on_error">#FF690005</color>
+    <color name="md_theme_dark_error_container">#FF93000A</color>
+    <color name="md_theme_dark_on_error_container">#FFFFDAD6</color>
+    <color name="md_theme_dark_scrim">#FF000000</color>
+    <color name="md_theme_dark_surface_bright">@color/neutral_800</color>
+    <color name="md_theme_dark_surface_dim">@color/neutral_900</color>
+    <color name="md_theme_dark_surface_container">@color/neutral_800</color>
+    <color name="md_theme_dark_surface_container_high">#FF2A2B3D</color>
+    <color name="md_theme_dark_surface_container_highest">@color/neutral_700</color>
+    <color name="md_theme_dark_surface_container_low">#FF18192A</color>
+    <color name="md_theme_dark_surface_container_lowest">#FF141522</color>
+
+    <!-- Dark semantic extras -->
+    <color name="md_theme_dark_success">#FF6FCF97</color>
+    <color name="md_theme_dark_on_success">#FF00391C</color>
+    <color name="md_theme_dark_success_container">#FF0E3D28</color>
+    <color name="md_theme_dark_on_success_container">#FFA8F0C0</color>
+    <color name="md_theme_dark_warning">#FFFFB84D</color>
+    <color name="md_theme_dark_on_warning">#FF3D2800</color>
+    <color name="md_theme_dark_warning_container">#FF3D2E00</color>
+    <color name="md_theme_dark_on_warning_container">#FFFFE0A3</color>
+    <color name="md_theme_dark_info">#FF8AB4F8</color>
+    <color name="md_theme_dark_on_info">#FF002F5C</color>
+    <color name="md_theme_dark_info_container">#FF0D2F52</color>
+    <color name="md_theme_dark_on_info_container">#FFC6DCFF</color>
+    <color name="md_theme_dark_accent">@color/coral_300</color>
+    <color name="md_theme_dark_on_accent">@color/coral_700</color>
+    <color name="md_theme_dark_border_default">@color/neutral_700</color>
+    <color name="md_theme_dark_border_subtle">@color/neutral_800</color>
+    <color name="md_theme_dark_border_strong">@color/neutral_600</color>
+    <color name="md_theme_dark_border_focus">@color/indigo_300</color>
+    <color name="md_theme_dark_surface_base">@color/neutral_900</color>
+    <color name="md_theme_dark_surface_subtle">@color/neutral_900</color>
+    <color name="md_theme_dark_surface_elevated">@color/neutral_800</color>
+    <color name="md_theme_dark_surface_tinted">#FF1A2F4F</color>
+    <color name="md_theme_dark_surface_dark">@color/neutral_900</color>
+    <color name="md_theme_dark_text_primary">@color/neutral_50</color>
+    <color name="md_theme_dark_text_secondary">@color/neutral_400</color>
+    <color name="md_theme_dark_text_tertiary">@color/neutral_500</color>
+    <color name="md_theme_dark_text_disabled">@color/neutral_600</color>
+
+    <!-- =====================================================================
+         Core / utility
+         ===================================================================== -->
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+    <color name="transparent">#00000000</color>
+    <!-- Legacy Material template colors (preserved).
+         Old teal_200 / teal_700 hexes kept under *_legacy names because brand
+         teal_200 / teal_700 now own those resource names from the brand guide. -->
+    <color name="purple_200">#FFBB86FC</color>
+    <color name="purple_500">#FF6200EE</color>
+    <color name="purple_700">#FF3700B3</color>
+    <color name="teal_200_legacy">#FF03DAC5</color>
+    <color name="teal_700_legacy">#FF018786</color>
+    <color name="material_teal_200">@color/teal_200_legacy</color>
+    <color name="material_teal_700">@color/teal_700_legacy</color>
+
+    <!-- Notification feature colors (preserved) -->
+    <color name="notification_icon_bg">#FF212221</color>
+    <color name="notification_icon_tint">#FFFFD600</color>
+    <color name="notification_urgent_bg">#FFFF4444</color>
+    <color name="notification_unread_dot">#FFFFCC00</color>
+    <color name="notification_button_primary">#FFFFD600</color>
+    <color name="notification_button_primary_text">#FF191C1E</color>
+    <color name="notification_button_secondary_border">#FFD0D0D0</color>
+    <color name="notification_tab_selected_bg">#FF1B365D</color>
+    <color name="notification_tab_selected_text">#FFFFFFFF</color>
+    <color name="notification_tab_unselected_border">#FFE0E0E0</color>
+
+    <!-- Veena World Brand Colors (preserved — legacy feature usage) -->
+    <color name="brand_dark_black">#FF212221</color>
+    <color name="brand_yellow">#FFFFD801</color>
+    <color name="brand_yellow_50">#FFFFFBE4</color>
+    <color name="brand_red">#FFFE3F34</color>
+    <color name="brand_navy_blue">#FF29499A</color>
+    <color name="brand_dark_blue">#FF032858</color>
+    <color name="brand_dark_blue_secondary">#FF0E1E2C</color>
+    <color name="brand_white_background_light">#FFF2F2F2</color>
+    <color name="brand_border_color">#FFD9D9D9</color>
+    <color name="brand_border_light">#FFEDEDED</color>
+    <color name="brand_dark_300">#FF6D6D6D</color>
+    <color name="brand_dark_200">#FF8A8A8A</color>
+    <color name="brand_dark_100">#FFB0B0B0</color>
+    <color name="brand_green_success">#FF22C55E</color>
+    <color name="brand_orange">#FFFB7D03</color>
+
 </resources>

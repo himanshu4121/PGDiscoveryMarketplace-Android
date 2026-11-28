@@ -1,21 +1,18 @@
 *.iml
 .gradle
 /local.properties
-/.idea
+/.idea/
 .DS_Store
 /build
+**/build/
 /captures
 .externalNativeBuild
 .cxx
-*.apk
-*.ap_
-*.aab
-*.dex
-bin/
-gen/
-out/
-.navigation
-captures/
-*.log
-.kotlin/
-app/release/
+local.properties
+
+# Local API / secret keys (never commit)
+secretkeys.properties
+
+# Firebase config (replace with project-specific file; keep out of VCS if preferred)
+# Uncomment if you do not want google-services.json committed:
+# app/google-services.json

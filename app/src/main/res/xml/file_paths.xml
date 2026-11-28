@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths>
+    <external-path
+        name="downloads"
+        path="Download/" />
+    <files-path
+        name="app_logs"
+        path="logs/" />
+    <cache-path
+        name="logs_share"
+        path="logs_share/" />
+</paths>

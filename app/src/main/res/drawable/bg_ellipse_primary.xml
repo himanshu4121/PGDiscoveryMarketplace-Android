@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Figma 32:1616 — top-left brand ellipse (470dp, primary @ 6%). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="470dp"
+    android:height="470dp"
+    android:viewportWidth="470"
+    android:viewportHeight="470">
+    <path
+        android:fillColor="@color/brand_primary"
+        android:fillAlpha="0.06"
+        android:pathData="M235,0A235,235 0 1,1 234.999,0Z" />
+</vector>

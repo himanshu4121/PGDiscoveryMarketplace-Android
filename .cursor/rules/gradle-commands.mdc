@@ -1,0 +1,14 @@
+---
+description: Prohibit automated post-task Gradle builds and enforce flavor-specific commands.
+globs: **/*
+alwaysApply: true
+---
+
+# Gradle Commands & Terminal Execution
+
+1. **No Automated Post-Task Execution**: Never automatically run `./gradlew` commands (`compileDevDebugKotlin`, `testDevDebugUnitTest`, `assembleDevDebug`, etc.) after editing files or completing a user request.
+2. **Explicit User Request Only**: Only run Gradle builds or tests if the user explicitly asks for them.
+3. **Use Explicit Flavor Tasks**:
+   - ✅ `./gradlew compileDevDebugKotlin`
+   - ❌ Never `./gradlew compileDebugKotlin` (ambiguous flavor failure)
+4. **Never Chain Heavy Tasks**: Do not chain test suites (`testDevDebugUnitTest`) after compilation unless explicitly requested.

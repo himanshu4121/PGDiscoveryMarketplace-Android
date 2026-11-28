@@ -1,0 +1,33 @@
+---
+description: Reuse AppModalBottomSheet for all modal bottom sheets; do not configure ModalBottomSheet per screen.
+globs: app/src/main/java/**/*.kt
+alwaysApply: false
+---
+
+# Common Bottom Sheet
+
+Before adding any modal bottom sheet:
+
+1. **Reuse first** — Use `AppModalBottomSheet` (`com.pgdiscovery.marketplace.core.ui.components.AppModalBottomSheet`).
+2. **Screens supply title + content** — Pass `title`, dismiss handlers, and sheet body. Do not reconfigure shape, colors, drag handle, padding, or navigation-bar insets on each screen. Do not re-implement the title/close header in feature content.
+3. **Optional applied count** — Pass `appliedCountLabel` only for the Customers Filter sheet. Do not use it on other sheets.
+4. **Do not** call `ModalBottomSheet` / `rememberModalBottomSheetState` directly in feature screens when `AppModalBottomSheet` can cover the need.
+5. **Extend only when required** — Create a new shared bottom-sheet variant only if the common component cannot support the required behavior; place it under `core/ui/components` and document why.
+6. **Single-select pickers** — Reuse `AppSingleSelectBottomSheet` / `LanguagePickerSheet` for simple single-choice lists; do not re-implement radio option rows per screen.
+
+```kotlin
+// ✅ GOOD
+AppModalBottomSheet(
+    title = stringResource(R.string.sheet_title),
+    onDismissRequest = onDismiss,
+) {
+    // sheet body / actions only
+}
+
+// ❌ BAD — per-screen ModalBottomSheet styling
+ModalBottomSheet(
+    onDismissRequest = onDismiss,
+    shape = MaterialTheme.shapes.medium,
+    dragHandle = { BottomSheetDefaults.DragHandle(...) },
+) { ... }
+```

@@ -1,10 +1,28 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- PGPulse adaptive-icon foreground: white "PG" mark + orange accent (safe zone centered). -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp"
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
+
+    <!-- Soft rounded plate (website brand mark style) -->
     <path
-        android:fillColor="#FFFFFF"
-        android:pathData="M54,30c-13.2,0 -24,10.8 -24,24s10.8,24 24,24 24,-10.8 24,-24 -10.8,-24 -24,-24zM54,66c-6.6,0 -12,-5.4 -12,-12s5.4,-12 12,-12 12,5.4 12,12 -5.4,12 -12,12z" />
+        android:fillColor="#33FFFFFF"
+        android:pathData="M30,30h48a12,12 0 0 1 12,12v24a12,12 0 0 1 -12,12h-48a12,12 0 0 1 -12,-12v-24a12,12 0 0 1 12,-12z" />
+
+    <!-- Letter P -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M36,38h8.2c6.6,0 11,3.5 11,9.2c0,5.7 -4.4,9.2 -11,9.2H41.6V70H36V38zM41.6,43.2v8.4h2.4c3.2,0 5.2,-1.5 5.2,-4.2c0,-2.7 -2,-4.2 -5.2,-4.2H41.6z" />
+
+    <!-- Letter G -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M72.5,48.5c-0.6,-3.6 -3.5,-6.2 -7.7,-6.2c-5.1,0 -8.7,4 -8.7,9.7c0,5.8 3.6,9.7 8.9,9.7c3.9,0 6.8,-2 7.8,-5.3l-5.1,-0.2c-0.5,1.3 -1.6,2.1 -3,2.1c-2.5,0 -4,-1.9 -4.1,-5h12.5c0.1,-0.6 0.1,-1.2 0.1,-1.8c0,-1.1 -0.1,-2.1 -0.3,-3zM61.9,51.8c0.3,-2.7 2,-4.3 4,-4.3c1.9,0 3.4,1.5 3.5,4.3H61.9z" />
+
+    <!-- Orange accent bar (PGPulse #F97316) -->
+    <path
+        android:fillColor="#FFF97316"
+        android:pathData="M36,74h36a2.5,2.5 0 0 1 0,5h-36a2.5,2.5 0 0 1 0,-5z" />
 </vector>

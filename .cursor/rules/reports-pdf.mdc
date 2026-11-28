@@ -1,0 +1,46 @@
+---
+description: >-
+  PDF reports, receipts, challans, statements, vouchers, and document export/download/share.
+  Review before implementing Download Report, View Receipt, Share PDF, Print, or Export features.
+alwaysApply: false
+---
+
+# PDF Reports, Receipts & Export Rules
+
+**Before implementing** any download report, view/share PDF, receipt, challan, statement, voucher, print, or export feature: read the full guideline at `.agents/skills/pg-discovery-marketplace-architecture/rules/reports-pdf.md` and follow it.
+
+## Non-negotiables
+
+1. **Single endpoint**: `POST /api/v1/reports/pdf` only (`Constants.Api.REPORTS_PDF`). Do not add per-domain PDF routes.
+2. **Success response**: raw `application/pdf` bytes + `Content-Disposition` filename — **not** `ApiResponse<T>` JSON and **not** an S3 URL. This is the only approved binary exception to the usual Retrofit `ApiResponse<T>` rule.
+3. **Error response**: standard JSON `{ success, status, message, data }` — surface `message` via existing error/`UiText` patterns.
+4. **Auth**: `Authorization: Bearer <token>` on the report request.
+5. **Payload**: `reportType` (exact enum) + `referenceId` (required except `INVENTORY_SUMMARY`) + optional `options` (`startDate`/`endDate` as `YYYY-MM-DD`, single `categoryId`, `includeTerms`).
+6. **Server owns PDF content**: send ids/options only; do not rebuild invoice/ledger PDF layouts client-side when the server supports the type.
+7. **Reuse**: one shared Report API/repository/Downloads file helper under `data/report/` (or equivalent). Feature ViewModels call that shared layer via `BaseViewModel`; no networking in Composables.
+8. **Save location**: write the PDF **once** to the device **system Downloads** directory. Do **not** save report PDFs in app cache (`cacheDir`), internal files, or temp storage.
+9. **Success Snackbar + Open**: after save, show a Snackbar with an **Open** action. Open uses `ACTION_VIEW` + `application/pdf` on the **same Downloads `Uri`** (grant read permission) so an installed PDF viewer can open it.
+10. **WhatsApp / share**: `ACTION_SEND` the **exact same Downloads file**. Do not re-download, generate another PDF, or copy to cache/temp for sharing.
+11. **UI**: explicit user action → loading → Downloads save → Snackbar with Open / WhatsApp share via `UiEffect`; localize EN/HI/GU; design tokens only.
+12. **Data gate**: confirm `referenceId` exists in nav/state/detail DTO. If the domain (e.g. sales return, expense, stock receiving detail) has no id/API/screen yet, document the gap — do not stub fake PDFs.
+13. **Do not confuse with uploads**: uploads use `storage/presigned-urls` + S3 PUT; report PDFs are downloaded from `reports/pdf` into system Downloads.
+
+## Supported `reportType` → `referenceId`
+
+| reportType | referenceId |
+| :--- | :--- |
+| `SALES_ORDER` | sales order id |
+| `DELIVERY_CHALLAN` | delivery id |
+| `SALES_RETURN` | sales return id |
+| `PURCHASE_ORDER` | purchase order id |
+| `STOCK_RECEIVING` | stock receiving id |
+| `PRODUCT_STOCK_LEDGER` | product id |
+| `INVENTORY_SUMMARY` | none |
+| `CUSTOMER_STATEMENT` | customer id |
+| `COLLECTION_RECEIPT` | collection id |
+| `PROJECT_SUMMARY` | project id |
+| `PROJECT_MATERIAL_SLIP` | project id |
+| `EXPENSE_VOUCHER` | expense id |
+| `SUPPLIER_STATEMENT` | supplier id |
+
+Do not invent new `reportType` values without backend confirmation and updating the full guideline.

@@ -1,0 +1,54 @@
+---
+description: Rules for Direct-to-S3 file/photo uploads, presigned URLs, upload timing, and CloudFront media
+globs: app/src/main/java/**/*.{kt,kts}
+alwaysApply: false
+---
+
+# Direct-to-S3 Storage & Upload Rules
+
+When implementing or modifying document, photo, or file upload flows across any feature:
+
+1. **Unified Storage Endpoint**:
+   - Always request upload URLs via `POST /api/v1/storage/presigned-urls`.
+   - Single endpoint handles both single and batch file uploads (1 to 10 files per request).
+   - Supported `entityType` values: `PROJECT`, `PROJECT_UPDATE`, `PROJECT_COST`, `PRODUCT`, `CUSTOMER`, `SUPPLIER`, `SALES_ORDER`, `DELIVERY`, `PURCHASE_ORDER`, `STOCK_RECEIVING`, `COLLECTION`, `EXPENSE`, `STOCK_ADJUSTMENT`, `FEEDBACK`.
+
+2. **Strict Upload Timing Requirement**:
+   - **NEVER** upload immediately when a user selects a file from the picker or captures a photo with the camera.
+   - Retain local file URIs/paths in ViewModel/UI state and render local preview thumbnails.
+   - Trigger presigned URL requests and direct S3 uploads **ONLY when the user taps "Submit" / "Save"**.
+
+3. **Direct HTTP PUT to AWS S3 (`uploadUrl`)**:
+   - Upload raw file bytes directly to the S3 `uploadUrl` using HTTP `PUT`.
+   - Header `Content-Type` must strictly match the file's `mimeType`.
+   - **DO NOT send `Authorization: Bearer`** header to AWS S3. S3 query parameters already include AWS authorization; sending a Bearer header causes `400 Bad Request` or signature mismatch errors. Use an unauthenticated OkHttpClient or strip the header.
+
+4. **Persisting `storageKey`**:
+   - Upon successful S3 upload, send the returned `storageKey` string(s) (namespaced with `marketplace/`) to the business record creation/update endpoints (e.g. `fileUrl` for documents, `photos` array for updates).
+
+5. **CloudFront CDN Media Display**:
+   - All backend `GET` responses automatically resolve and return full CloudFront URLs (`https://cdn.example.com/...`).
+   - Store `cloudFrontBaseUrl` (returned in `/api/v1/auth/login` and `/api/v1/auth/refresh`) in `SharedPrefsManager` to resolve relative keys when needed.
+
+```kotlin
+// ✅ GOOD: Request presigned URLs and upload directly to S3 on Submit
+suspend fun submitWithUpload(files: List<LocalFile>) {
+    // 1. Get presigned URLs
+    val presignedUrls = storageRepository.getPresignedUrls(
+        entityType = "PROJECT",
+        entityId = projectId,
+        files = files.map { it.toPresignedFileItem() }
+    )
+    // 2. Direct S3 PUT (NO Bearer token!)
+    presignedUrls.forEachIndexed { index, presigned ->
+        storageRepository.uploadToS3(presigned.uploadUrl, files[index].mimeType, files[index].bytes)
+    }
+    // 3. Save storageKey in business API
+    projectRepository.attachDocument(projectId, storageKey = presignedUrls.first().storageKey)
+}
+
+// ❌ BAD: Uploading immediately on picker selection
+fun onImageSelected(uri: Uri) {
+    viewModelScope.launch { uploadImmediately(uri) } // VIOLATION! Only upload on Submit tap.
+}
+```

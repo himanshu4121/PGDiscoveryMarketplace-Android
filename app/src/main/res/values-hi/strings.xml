@@ -1,0 +1,189 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">PG Discovery Marketplace</string>
+
+    <!-- Navigation — PG Owner primary tabs -->
+    <string name="nav_dashboard">डैशबोर्ड</string>
+    <string name="nav_dashboard_cd">डैशबोर्ड टैब</string>
+    <string name="nav_properties">प्रॉपर्टीज़</string>
+    <string name="nav_properties_cd">प्रॉपर्टीज़ टैब</string>
+    <string name="nav_leads">लीड्स</string>
+    <string name="nav_leads_cd">लीड्स टैब</string>
+    <string name="nav_visits">विज़िट्स</string>
+    <string name="nav_visits_cd">विज़िट्स टैब</string>
+    <string name="nav_analytics">एनालिटिक्स</string>
+    <string name="nav_analytics_cd">एनालिटिक्स टैब</string>
+    <string name="nav_subscription">सब्सक्रिप्शन</string>
+    <string name="nav_profile">प्रोफ़ाइल</string>
+    <string name="nav_badge_overflow">9+</string>
+
+    <!-- Owner feature placeholders -->
+    <string name="dashboard_placeholder_title">ओनर डैशबोर्ड</string>
+    <string name="dashboard_placeholder_subtitle">अपनी प्रॉपर्टीज़ और लीड्स प्रबंधित करें। आँकड़े, खाली बेड अपडेट और हाल की लीड्स यहाँ दिखेंगी।</string>
+    <string name="properties_placeholder_title">प्रॉपर्टीज़</string>
+    <string name="properties_placeholder_subtitle">आपकी पीजी लिस्टिंग, खाली बेड और स्थिति यहाँ दिखेगी।</string>
+    <string name="leads_placeholder_title">लीड्स</string>
+    <string name="leads_placeholder_subtitle">पूछताछ और लीड स्थिति फ़िल्टर यहाँ दिखेंगे।</string>
+    <string name="visits_placeholder_title">विज़िट्स</string>
+    <string name="visits_placeholder_subtitle">निर्धारित प्रॉपर्टी विज़िट यहाँ दिखेंगी।</string>
+    <string name="analytics_placeholder_title">एनालिटिक्स</string>
+    <string name="analytics_placeholder_subtitle">व्यूज़, लीड्स और कन्वर्ज़न इनसाइट्स यहाँ दिखेंगे।</string>
+    <string name="subscription_placeholder_title">सब्सक्रिप्शन</string>
+    <string name="subscription_placeholder_subtitle">आपका प्लान और अपग्रेड विकल्प यहाँ दिखेंगे।</string>
+    <string name="profile_placeholder_title">प्रोफ़ाइल</string>
+    <string name="profile_placeholder_subtitle">अकाउंट और बिज़नेस सेटिंग्स यहाँ दिखेंगी।</string>
+    <string name="profile_logout">साइन आउट</string>
+
+    <string name="brand_name">PGPulse</string>
+    <string name="brand_mark">PG</string>
+
+    <string name="login_title">वापसी पर स्वागत है</string>
+    <string name="login_subtitle">जारी रखने के लिए अपने खाते में साइन इन करें</string>
+    <string name="login_demo_title">डेमो क्रेडेंशियल (त्वरित परीक्षण)</string>
+    <string name="login_demo_owner">ओनर</string>
+    <string name="login_email_label">ईमेल</string>
+    <string name="login_email_placeholder">you@example.com</string>
+    <string name="login_password_label">पासवर्ड</string>
+    <string name="login_password_placeholder">अपना पासवर्ड दर्ज करें</string>
+    <string name="login_forgot_password">पासवर्ड भूल गए?</string>
+    <string name="login_forgot_static_message">API जुड़ने के बाद पासवर्ड रीसेट उपलब्ध होगा।</string>
+    <string name="login_sign_in">साइन इन</string>
+    <string name="login_no_account">खाता नहीं है?</string>
+    <string name="login_create_owner_account">ओनर खाता बनाएँ</string>
+    <string name="login_error_email_required">कृपया अपना ईमेल पता दर्ज करें।</string>
+    <string name="login_error_password_required">कृपया अपना पासवर्ड दर्ज करें।</string>
+    <string name="login_error_invalid_credentials">लॉगिन विफल। कृपया अपनी जानकारी जाँचें।</string>
+
+    <string name="owner_signup_title">ओनर खाता बनाएँ</string>
+    <string name="owner_signup_subtitle">पहले दिन से लीड्स प्राप्त करें</string>
+    <string name="owner_signup_hero_title">गुणवत्तापूर्ण लीड्स से अपनी खाली जगहें भरें।</string>
+    <string name="owner_signup_hero_subtitle">अहमदाबाद में 500+ पीजी ओनर्स से जुड़ें। असली लीड्स पाएँ, खाली बेड मैनेज करें, विज़िट ट्रैक करें।</string>
+    <string name="owner_signup_stat_owners_value">500+</string>
+    <string name="owner_signup_stat_owners_label">सक्रिय ओनर्स</string>
+    <string name="owner_signup_stat_leads_value">10,000+</string>
+    <string name="owner_signup_stat_leads_label">मासिक लीड्स</string>
+    <string name="owner_signup_copyright">© 2026 PGPulse. सर्वाधिकार सुरक्षित।</string>
+    <string name="owner_signup_name_label">आपका नाम</string>
+    <string name="owner_signup_name_placeholder">रमेश पटेल</string>
+    <string name="owner_signup_business_label">पीजी / बिज़नेस नाम</string>
+    <string name="owner_signup_business_placeholder">श्री रेसिडेंसी</string>
+    <string name="owner_signup_email_label">ईमेल</string>
+    <string name="owner_signup_phone_label">मोबाइल नंबर</string>
+    <string name="owner_signup_phone_placeholder">9876543210</string>
+    <string name="owner_signup_phone_hint">10 अंकों का भारतीय मोबाइल (+91)</string>
+    <string name="owner_signup_phone_prefix">+91</string>
+    <string name="owner_signup_password_label">पासवर्ड</string>
+    <string name="owner_signup_password_placeholder">न्यूनतम 8 अक्षर</string>
+    <string name="owner_signup_confirm_password_label">पासवर्ड पुष्टि करें</string>
+    <string name="owner_signup_confirm_password_placeholder">अपना पासवर्ड पुष्टि करें</string>
+    <string name="owner_signup_submit">ओनर खाता बनाएँ</string>
+    <string name="owner_signup_have_account">पहले से खाता है?</string>
+    <string name="owner_signup_sign_in">साइन इन</string>
+    <string name="owner_signup_verify_title">अपना ओनर खाता सत्यापित करें</string>
+    <string name="owner_signup_verify_message">हमने %1$s पर एक सत्यापन लिंक भेजा है। कृपया अपना ईमेल पुष्टि करें।</string>
+    <string name="owner_signup_back_to_sign_in">साइन इन पर वापस जाएँ</string>
+    <string name="owner_signup_error_name">ओनर नाम आवश्यक है</string>
+    <string name="owner_signup_error_email">ईमेल आवश्यक है</string>
+    <string name="owner_signup_error_email_invalid">मान्य ईमेल पता दर्ज करें</string>
+    <string name="owner_signup_error_phone">मोबाइल नंबर आवश्यक है</string>
+    <string name="owner_signup_error_phone_invalid">मान्य 10 अंकों का भारतीय मोबाइल नंबर दर्ज करें</string>
+    <string name="owner_signup_error_password">पासवर्ड आवश्यक है</string>
+    <string name="owner_signup_error_password_short">पासवर्ड कम से कम 8 अक्षर का होना चाहिए</string>
+    <string name="owner_signup_error_password_mismatch">पासवर्ड मेल नहीं खाते</string>
+
+    <string name="dashboard_title">ओनर डैशबोर्ड</string>
+    <string name="dashboard_subtitle">अपनी प्रॉपर्टीज़ और लीड्स प्रबंधित करें</string>
+    <string name="dashboard_add_pg">पीजी जोड़ें</string>
+    <string name="dashboard_add_pg_coming_soon">पीजी जोड़ना बाद के बिल्ड में उपलब्ध होगा।</string>
+    <string name="dashboard_stat_active_pgs">सक्रिय पीजी</string>
+    <string name="dashboard_stat_available_beds">उपलब्ध बेड</string>
+    <string name="dashboard_stat_total_leads">कुल लीड्स</string>
+    <string name="dashboard_stat_new_leads">नई लीड्स</string>
+    <string name="dashboard_stat_trend">↑ 12% पिछले सप्ताह से</string>
+    <string name="dashboard_quick_vacancy">त्वरित खाली बेड अपडेट</string>
+    <string name="dashboard_manage">प्रबंधित करें</string>
+    <string name="dashboard_recent_leads">हाल की लीड्स</string>
+    <string name="dashboard_view_all">सभी देखें</string>
+    <string name="dashboard_no_leads">अभी कोई लीड नहीं। प्रकाशित होने पर लीड्स यहाँ दिखेंगी।</string>
+    <string name="dashboard_beds_available">%1$d उपलब्ध</string>
+    <string name="dashboard_beds_full">पूर्ण</string>
+    <string name="dashboard_vacancy_updated">खाली बेड अपडेट हो गया।</string>
+    <string name="dashboard_lead_updated">लीड स्थिति अपडेट हो गई।</string>
+    <string name="dashboard_lead_meta">%1$s · %2$s · %3$s</string>
+    <string name="dashboard_lead_property_ago">%1$s · %2$s</string>
+    <string name="dashboard_mark_contacted">संपर्क किया चिह्नित करें</string>
+    <string name="dashboard_schedule_visit">विज़िट शेड्यूल करें</string>
+    <string name="dashboard_call_cd">लीड को कॉल करें</string>
+    <string name="dashboard_whatsapp_cd">लीड को व्हाट्सऐप करें</string>
+    <string name="dashboard_whatsapp_unavailable">इस डिवाइस पर व्हाट्सऐप उपलब्ध नहीं है।</string>
+    <string name="lead_status_new">नई</string>
+    <string name="lead_status_contacted">संपर्क किया</string>
+    <string name="lead_status_visit_scheduled">विज़िट निर्धारित</string>
+    <string name="lead_status_visited">विज़िट किया</string>
+    <string name="lead_status_converted">कन्वर्टेड</string>
+    <string name="lead_status_closed">बंद</string>
+
+    <!-- Common errors -->
+    <string name="error_access_denied">Access denied</string>
+    <string name="error_network">No internet connection</string>
+    <string name="error_connection_timeout">Connection timed out</string>
+    <string name="error_something_went_wrong">Something went wrong</string>
+    <string name="error_server_with_code">Server error (%1$d)</string>
+
+    <!-- RBAC -->
+    <string name="rbac_access_denied_title">Access denied</string>
+    <string name="rbac_access_denied_message">You do not have permission to view this screen.</string>
+    <string name="more_logout_cancel">Go back</string>
+
+    <!-- Language -->
+    <string name="language_english">English</string>
+    <string name="language_gujarati">Gujarati</string>
+    <string name="language_hindi">Hindi</string>
+    <string name="language_selector_cd">Change language</string>
+    <string name="login_language_sheet_title">Select language</string>
+
+    <!-- Permissions -->
+    <string name="permission_notifications_title">Enable notifications</string>
+    <string name="permission_notifications_message">Stay up to date with important marketplace alerts.</string>
+    <string name="permission_notifications_settings_message">Notifications are disabled. Open settings to enable them.</string>
+    <string name="permission_camera_title">Camera access</string>
+    <string name="permission_camera_message">Camera access is needed to capture photos.</string>
+    <string name="permission_camera_settings_message">Camera permission is disabled. Open settings to enable it.</string>
+    <string name="permission_allow">Allow</string>
+    <string name="permission_not_now">Not now</string>
+    <string name="permission_open_settings">Open settings</string>
+
+    <!-- Notifications channel -->
+    <string name="notification_channel_general_name">General</string>
+    <string name="notification_channel_general_description">General marketplace notifications</string>
+
+    <!-- Shared UI (core components) -->
+    <string name="action_retry">Retry</string>
+    <string name="empty_options">No options available</string>
+    <string name="bottom_sheet_close_cd">Close</string>
+    <string name="login_hide_password">Hide password</string>
+    <string name="login_show_password">Show password</string>
+    <string name="login_forgot_sheet_title">Forgot password</string>
+    <string name="login_forgot_sheet_message">Contact your administrator to reset your password.</string>
+    <string name="customers_clear_search_cd">Clear search</string>
+    <string name="customers_filter_cd">Filter</string>
+    <string name="customers_filters_title">Filters</string>
+    <string name="customers_filters_applied_count">%1$d applied</string>
+    <string name="customers_filters_apply">Apply</string>
+    <string name="delivery_back_cd">Navigate up</string>
+    <string name="sales_details_more_options">More options</string>
+    <string name="sales_details_cancel_dialog_title">Cancel order?</string>
+    <string name="sales_details_cancel_dialog_message">Cancel %1$s? This cannot be undone. Provide a reason to continue.</string>
+    <string name="sales_details_cancel_reason_label">Reason</string>
+    <string name="sales_details_cancel_reason_placeholder">Enter cancellation reason</string>
+    <string name="sales_details_btn_keep_order">Keep</string>
+    <string name="sales_details_btn_confirm_cancel">Confirm cancel</string>
+    <string name="add_customer_title">Add customer</string>
+    <string name="add_customer_save">Save</string>
+    <string name="image_viewer_loading">Loading…</string>
+    <string name="image_viewer_error">Unable to load image</string>
+    <string name="image_viewer_close_cd">Close image</string>
+    <string name="user_settings_logs_empty">No logs available</string>
+    <string name="user_settings_share_logs_chooser">Share logs</string>
+    <string name="user_settings_share_logs_failed">Unable to share logs</string>
+</resources>

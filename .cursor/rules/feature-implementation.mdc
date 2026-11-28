@@ -1,0 +1,52 @@
+---
+description: Implementation map for new screens, ViewModels, APIs, and navigation in PGDiscoveryMarketplace.
+alwaysApply: true
+---
+
+# Feature implementation memory
+
+Before adding a screen, ViewModel, API, or component, follow this wiring. Design-system, preview, upload, report/PDF, and Gradle details also live in `AGENTS.md` and `.agents/skills/pg-discovery-marketplace-architecture`.
+
+**Reports / receipts / exports**: If the request involves Download Report, View/Share PDF, receipt, challan, statement, voucher, print, or export, **read first** `.agents/skills/pg-discovery-marketplace-architecture/rules/reports-pdf.md` and `.cursor/rules/reports-pdf.mdc` before implementing.
+
+## Where code goes
+
+- UI: `feature/<domain>/`. Stateful `*Screen` collects the ViewModel. Stateless content takes `state` and `onEvent`.
+- ViewModel file holds `*State : UiState`, `*Event : UiEvent`, and `*Effect : UiEffect` next to `@HiltViewModel` class. Do not add a separate contract type.
+- Data: `data/<domain>/` with `*Api`, `*Repository`, `*RepositoryImpl`, and payload models named after the endpoint (`LoginData`, `CustomersListData`).
+- Routes: `Constants.Api` in `core/common/utils/Constants.kt`. Flavor `API_BASE_URL` is the host only. Prefix routes with existing `Constants.Api.BASE` (`api/v1/`). Do not inline another version string.
+- Navigation 3: add a `@Serializable` key on `AppNavKey`. No args = `data object`. Args = `data class`. Form screens that must not reuse a ViewModel include `instanceId: String = UUID.randomUUID().toString()`. Register `entry<Key>` in `AppNavGraph`. Push with `backStack.add(key)`, pop with `removeLastOrNull()`.
+- DI: `@Provides` `retrofit.create` in `ApiModule`. `@Binds` `@Singleton` in `RepositoryModule`.
+
+## API and MVI
+
+- Retrofit returns `ApiResponse<Payload>` only — **except** `POST reports/pdf` success, which returns raw PDF bytes (see reports-pdf guidelines).
+- Repository unwraps: if `success != true` or `data == null`, throw `IllegalStateException` with `response.message`. Return `data`, not `ApiResponse`.
+- ViewModel extends `BaseViewModel` and calls the repository only through `launchApiCall`, `MutableStateFlow<LceState<T>>.launchApiCall`, or `executeApiCall`.
+- Screen uses `viewModel.collectUi()` and `CollectEffect`. Navigation, dialer, toasts, PDF Open snackbar, and WhatsApp share are effects.
+
+## Reuse these
+
+- Fields: `AppTextField` (`isError`, `errorMessage`), `AppSearchField`, `AppSearchFilterRow`, `AppExposedDropdownMenu`, `AppAutocompleteTextField`.
+- Buttons: `AppPrimaryButton`, `AppSecondaryButton`, `AppTonalButton`, `AppTextButton`.
+- Chrome: `AppScaffold`, `AppTopBar`, `AppScreenTopBar`, `AppScreenBottomBar`, `AppDetailTopBar`.
+- Sheets: `AppModalBottomSheet`, `AppSingleSelectBottomSheet`, `LanguagePickerSheet`. `appliedCountLabel` only when a filter sheet shows an applied-count chip.
+- States: `SkeletonBox` for data loading, plus `AppErrorView` and `AppEmptyView`.
+- Images: `AppFullScreenImageViewerDialog`.
+- Layout: `PortraitContainer`, `ResponsiveContainer`, `AdaptiveRowColumn`, `Modifier.adaptiveComponentWidth()`.
+- Validation: errors on the field. On submit, bump `validationAttempt` and provide `LocalValidationAttempt`.
+
+## Tokens, copy, uploads, reports, prefs
+
+- Color from `MaterialTheme.colorScheme` or existing `MaterialTheme.appColors`. Spacing from `MaterialTheme.spacing`. Type from `MaterialTheme.typography`.
+- Every user-facing string in `values`, `values-hi`, and `values-gu`. ViewModel copy is `UiText.resource`.
+- Hold picked files until Submit/Save. Then `Constants.Api.STORAGE_PRESIGNED_URLS`, HTTP PUT to `uploadUrl` with matching `Content-Type` and no `Authorization` header, then send `storageKey` to the business API.
+- Report/receipt/export PDFs: shared `POST /api/v1/reports/pdf` with `reportType` + `referenceId` (+ optional `options`); handle binary PDF success and JSON errors; save **once** to system Downloads (never cache/temp); Snackbar with **Open** (`ACTION_VIEW`); WhatsApp/share uses that **same** Downloads file — never per-feature PDF network stacks or a second copy.
+- Preferences only through `SharedPrefsManager` and keys in `Constants`.
+
+## Do not
+
+- Recreate a field, button, sheet, shimmer, prefs helper, or report-download stack when a shared component/API fits.
+- Add per-domain PDF endpoints or new client-side business `PdfDocument` generators when `reports/pdf` supports the document type.
+- Save report PDFs to app cache/temp, or create a second copy for Open/WhatsApp — Downloads file only.
+- Run Gradle or `git status` / `git diff` unless the user asks. Compile only with `./gradlew compileDevDebugKotlin`.

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Figma 32:1617 — top-right brand ellipse (240dp, accent @ 4.5%). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="240dp"
+    android:height="240dp"
+    android:viewportWidth="240"
+    android:viewportHeight="240">
+    <path
+        android:fillColor="@color/brand_accent"
+        android:fillAlpha="0.045"
+        android:pathData="M120,0A120,120 0 1,1 119.999,0Z" />
+</vector>
